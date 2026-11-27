@@ -7,7 +7,7 @@ const PRICES = { single: null, pack5: null, pack10: null };
 // ===== Text in each language =====
 const T = {
   en: {
-    "footer.tg": "Message me on Telegram",
+    "footer.tg": "DM me on Telegram",
     "about.d1": "Hi, and welcome! I'm Arturo, an English and Spanish teacher based in Lima, Peru. I'm a native Spanish speaker with a TEFL certification, and I've been teaching private students since 2020. I've worked with people from many parts of the world, and I really enjoy getting to know their backgrounds and cultures.", "about.d2": "My lessons focus on speaking from the very first minute. We work in the language you're learning, using questions, answers and everyday situations, so you practise using it instead of only studying rules. I explain things clearly, correct you in a supportive way and give you time to find your words. My background in personal training and music teaching helps me keep every lesson clear, steady and full of energy.", "about.d3": "I teach every level from complete beginner to advanced (A1–C1), and I specialise in adults. Whether you need English or Spanish for work, travel or daily life, we'll build your lessons around your goals. Book a free trial lesson and tell me what you'd like to achieve. I look forward to meeting you!", "fact.since": "Teaching since 2020", "fact.world": "Students from around the world",
     "fact.place": "Based in Lima, Peru", "fact.native": "Native Spanish speaker", "fact.tefl": "TEFL certified", "fact.teach": "Teaches English & Spanish", "fact.online": "Online, levels A1–C1", "fact.bg": "Background in music & personal training",
     "nav.about": "About", "nav.lessons": "Lessons", "nav.prices": "Prices",
