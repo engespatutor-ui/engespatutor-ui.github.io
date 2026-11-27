@@ -4,6 +4,20 @@ const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 // Prices in USD. Replace null with a number, e.g. single: 15
 const PRICES = { single: null, pack5: null, pack10: null };
 
+// ===== Light / dark theme =====
+// Starts from the visitor's saved choice, otherwise their device setting. ?theme=dark|light forces one.
+function currentTheme() {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  const btn = document.querySelector(".theme-toggle");
+  if (btn) {
+    btn.textContent = t === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+}
+
 // ===== Text in each language =====
 const T = {
   en: {
@@ -166,6 +180,19 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeGo
 document.querySelectorAll(".book").forEach(a => { a.href = BOOKING_URL; });
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang(pickInitialLang());
+
+applyTheme(currentTheme());
+document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+  const t = currentTheme() === "dark" ? "light" : "dark";
+  applyTheme(t);
+  try { localStorage.setItem("theme", t); } catch (e) {}
+});
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", e => {
+    let saved = null; try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) applyTheme(e.matches ? "dark" : "light");
+  });
+}
 
 // Cycle the greeting every few seconds (skipped if the visitor prefers less motion)
 const helloEl = document.querySelector(".hello-text");

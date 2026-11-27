@@ -530,3 +530,61 @@ section { scroll-margin-top: 90px; }
 .tg span { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.55rem; line-height: 1; }
 /* English footer: Instagram handles stacked on desktop too */
 html[lang="en"] .ig { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* ================= DARK THEME ================= */
+/* Shared dark base */
+html[data-theme="dark"] {
+  --bg: #0E1526; --card: #182238; --ink: #EDF1F8; --muted: #A7B2C9; --line: #26324D; --yellow-soft: #131C30;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .topbar { background: rgba(14, 21, 38, .92); border-bottom-color: var(--line); }
+html[data-theme="dark"] .brand img { filter: brightness(0) invert(1) drop-shadow(.4px 0 0 #fff) drop-shadow(-.4px 0 0 #fff); }
+html[data-theme="dark"] .lang { border-color: #7FA8E0; }
+html[data-theme="dark"] .lang button { color: #BFD3F2; }
+html[data-theme="dark"] .lang button.active { background: #2F6FCC; color: #fff; }
+html[data-theme="dark"] .nav a { color: var(--ink); }
+html[data-theme="dark"] .footer { background: #090F1C; }
+html[data-theme="dark"] .photo-card-body { border-top-color: var(--yellow); }
+html[data-theme="dark"] .price.featured { border-color: #2F6FCC; }
+html[data-theme="dark"] .num, html[data-theme="dark"] #about h2, html[data-theme="dark"] .flex-link { color: #7FB0F5; }
+html[data-theme="dark"] .cal { stroke: #7FB0F5; }
+html[data-theme="dark"] .btn-primary { background: #2F6FCC; }
+html[data-theme="dark"] .mobile-cta { box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+html[data-theme="dark"] .flex-strip { background: var(--card); }
+
+
+/* Dark theme: everything dark, yellow used only as an accent */
+html[data-theme="dark"] .hero { background: #13203A; color: var(--ink); }
+html[data-theme="dark"] .hero .eyebrow { color: var(--yellow) !important; }
+html[data-theme="dark"] .hero .btn-ghost { border-color: var(--ink); color: var(--ink); }
+html[data-theme="dark"] .badges li { background: rgba(255, 213, 0, .14); color: #FFE680; }
+html[data-theme="dark"] .final { background: #13203A; }
+html[data-theme="dark"] .btn-dark { background: var(--yellow); color: #14213D; }
+html[data-theme="dark"] .bubble, html[data-theme="dark"] .mini-bubble, html[data-theme="dark"] .mini-bubble::after { background: #22304D; color: var(--ink); }
+html[data-theme="dark"] .b2 { background: #2F6FCC; }
+html[data-theme="dark"] .swoosh path { fill: #2F6FCC; }
+
+/* Dark: mustard headline */
+html[data-theme="dark"] .hero h1 { color: #F2B935; }
+/* Dark: mascot drawings stay visible on navy */
+html[data-theme="dark"] .scene [fill="#14213D"], html[data-theme="dark"] .mini-mascot [fill="#14213D"], html[data-theme="dark"] .mascot [fill="#14213D"] { fill: #0A0F1C; }
+html[data-theme="dark"] .scene [stroke="#14213D"], html[data-theme="dark"] .mini-mascot [stroke="#14213D"], html[data-theme="dark"] .mascot [stroke="#14213D"] { stroke: #0A0F1C; }
+html[data-theme="dark"] .scene rect[width="144"], html[data-theme="dark"] .mini-mascot rect[width="144"] { fill: #2B3B5E; }
+html[data-theme="dark"] .scene rect[width="430"], html[data-theme="dark"] .scene rect[width="240"], html[data-theme="dark"] .mini-mascot rect[width="240"] { fill: #7FA8E0; }
+
+/* Theme switch button */
+.theme-toggle {
+  border: 1.5px solid var(--blue); background: transparent; border-radius: 999px;
+  width: 36px; height: 32px; display: grid; place-items: center; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; flex: none;
+}
+html[data-theme="dark"] .theme-toggle { border-color: #7FA8E0; }
+@media (max-width: 860px) { .theme-toggle { margin-left: auto; } .theme-toggle + .lang { margin-left: 0; } }
+@media (max-width: 600px) { .topbar-inner { gap: 10px; } .theme-toggle { width: 32px; height: 30px; font-size: .9rem; } }
+@media (max-width: 600px) {
+  .lang button { padding: 6px 8px; }
+  .swoosh { width: calc(100% + 16px); }
+}
+/* Dark: mustard main buttons, quiet white outline for secondary */
+html[data-theme="dark"] .btn-primary { background: #F2B935; color: #13203A; }
+html[data-theme="dark"] .btn-primary:hover { background: #FFC93F; }
+html[data-theme="dark"] .btn-ghost, html[data-theme="dark"] .hero .btn-ghost { border-color: #EDF1F8; color: #EDF1F8; }
