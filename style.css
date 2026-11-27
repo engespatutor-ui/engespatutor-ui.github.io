@@ -1,0 +1,522 @@
+:root {
+  --yellow: #FFD500;
+  --yellow-soft: #FFF6C7;
+  --blue: #0057B7;
+  --blue-dark: #003D80;
+  --ink: #14213D;
+  --muted: #55607A;
+  --bg: #FFFDF5;
+  --card: #FFFFFF;
+  --line: #ECE6CF;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 17px;
+}
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 700; line-height: 1.15; margin: 0 0 .5em; }
+h3 { font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.center { text-align: center; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 253, 245, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand img { height: 40px; width: auto; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.nav a:hover { color: var(--blue); }
+.lang { display: flex; border: 1.5px solid var(--blue); border-radius: 999px; overflow: hidden; }
+.lang button {
+  border: 0; background: transparent; color: var(--blue);
+  font: 600 .8rem "Inter", sans-serif; padding: 7px 11px; cursor: pointer;
+}
+.lang button.active { background: var(--blue); color: #fff; }
+
+/* Buttons */
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600;
+  padding: 14px 26px; border-radius: 999px; transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-ghost { color: var(--blue); border: 2px solid var(--blue); }
+.btn-dark { background: var(--ink); color: var(--yellow); }
+
+/* Hero */
+.hero { background: var(--yellow); padding: 72px 0 80px; overflow: hidden; }
+.hero-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: .8rem; color: var(--blue-dark); }
+.hero h1 { color: var(--ink); }
+.lead { font-size: 1.15rem; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
+.hero .btn-ghost { border-color: var(--ink); color: var(--ink); }
+.badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.badges li { background: rgba(255,255,255,.6); border-radius: 999px; padding: 5px 14px; font-size: .85rem; font-weight: 600; }
+.hero-art { position: relative; height: 420px; max-width: 480px; width: 100%; justify-self: end; }
+.scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; }
+.bubble {
+  position: absolute; z-index: 1; background: #fff; padding: 12px 18px; border-radius: 22px;
+  font-weight: 600; font-size: .95rem; box-shadow: 0 10px 30px rgba(0,0,0,.08); white-space: nowrap;
+}
+.b1 { top: 0; left: 0; border-bottom-left-radius: 4px; }
+.b2 { top: 64px; right: 0; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+.b3 { top: 128px; left: 0; border-bottom-left-radius: 4px; }
+
+/* Sections */
+section { scroll-margin-top: 68px; }
+.section { padding: 84px 0; }
+.section.alt { background: var(--yellow-soft); }
+.sub, .method { color: var(--muted); max-width: 40em; font-size: 1.05rem; }
+
+.about { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; }
+.photo { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; border: 6px solid var(--yellow); }
+.photo-placeholder {
+  display: grid; place-items: center; background: var(--blue); color: var(--yellow);
+  font: 700 4rem "Montserrat", sans-serif;
+}
+
+.grid { display: grid; gap: 20px; margin-top: 28px; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card.photo-card { padding: 0; overflow: hidden; }
+.photo-card img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; filter: saturate(.85); }
+.photo-card-body { padding: 22px 26px 26px; border-top: 4px solid var(--yellow); }
+
+/* Flexible schedule strip */
+.flex-strip {
+  margin-top: 28px; display: flex; align-items: center; gap: 22px;
+  background: var(--yellow-soft); border-radius: var(--radius); padding: 14px 28px 0 20px;
+}
+.mascot { width: 120px; height: auto; flex: none; align-self: flex-end; display: block; }
+.flex-text { flex: 1; padding: 14px 0 18px; }
+.flex-text h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.flex-text p { margin: 0; color: var(--muted); }
+.cal { width: 24px; height: 24px; fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.flex-link { color: var(--blue); font-weight: 600; text-decoration: none; white-space: nowrap; padding-bottom: 14px; align-self: center; }
+.flex-link:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .flex-strip { flex-wrap: wrap; padding: 16px 18px 0; gap: 4px 14px; }
+  .mascot { width: 92px; order: 1; }
+  .flex-text { flex-basis: 100%; padding: 0; }
+  .flex-link { order: 2; flex: 1; min-width: 0; white-space: normal; padding: 0 0 26px; align-self: flex-end; }
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; margin: 0;
+}
+.card p { color: var(--muted); margin: 0; }
+.num { font: 700 .85rem "Inter"; color: var(--blue); letter-spacing: .1em; display: block; margin-bottom: 10px; }
+
+/* Spanish */
+.spanish { background: var(--blue); color: #fff; padding: 64px 0; }
+.spanish-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
+.spanish h2 { color: var(--yellow); }
+.ticks { padding: 0; margin: 0; list-style: none; }
+.ticks li { padding-left: 28px; position: relative; margin-bottom: 6px; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--yellow); font-weight: 700; }
+
+/* Prices */
+.price { text-align: center; position: relative; padding: 34px 24px; }
+.price.featured { border: 2px solid var(--blue); }
+.tag {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--blue); color: #fff; font-size: .75rem; font-weight: 600;
+  padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+}
+.amount { font: 700 2.4rem "Montserrat", sans-serif; color: var(--ink) !important; margin: 8px 0 0 !important; }
+.amount.soon { font-size: 1.3rem; color: var(--muted) !important; padding: 12px 0 6px; }
+.per { font-size: .9rem; }
+.note { color: var(--muted); font-size: .9rem; text-align: center; margin: 22px 0 26px; }
+
+/* Final */
+.final { background: var(--yellow); padding: 72px 0; }
+.final h2 { margin-bottom: 24px; }
+
+/* Footer */
+.footer { background: var(--ink); color: #c9cfdc; padding: 36px 0; }
+.footer-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+.footer-logo { height: 44px; width: auto; }
+.ig { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.ig a { color: var(--yellow); text-decoration: none; font-weight: 600; }
+.copy { margin: 0; font-size: .85rem; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .lang { margin-left: auto; }
+  .hero { padding: 48px 0 56px; }
+  .hero-inner, .about, .spanish-inner { grid-template-columns: 1fr; }
+  .hero-art { height: 340px; max-width: 400px; justify-self: center; margin-top: 8px; }
+  .bubble { font-size: .85rem; padding: 10px 14px; }
+  .b2 { top: 52px; }
+  .b3 { top: 104px; }
+  .about { gap: 24px; }
+  .photo { width: 170px; height: 170px; justify-self: center; }
+  .grid.three, .grid.two { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+  .section { padding: 52px 0; }
+  .spanish { padding: 48px 0; }
+  .spanish-inner { gap: 4px; }
+  .final { padding: 52px 0 60px; }
+  .wrap { padding: 0 16px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.95rem; }
+  h2 { font-size: 1.6rem; }
+  .hero { padding: 36px 0 32px; }
+  .lead { font-size: 1.02rem; }
+  .actions { flex-direction: column; margin: 22px 0 18px; }
+  .actions .btn, .final .btn, #prices .btn { display: block; width: 100%; text-align: center; }
+  .hero-art { height: 340px; max-width: 340px; }
+  .card { padding: 20px; }
+  .price { padding: 24px 20px; }
+  .amount { font-size: 2rem; }
+  .photo-card-body { padding: 18px 20px 20px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  body { padding-bottom: 76px; }
+}
+
+/* Sticky booking bar (phones only) */
+.mobile-cta { display: none; }
+@media (max-width: 600px) {
+  .mobile-cta {
+    display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+    text-align: center; box-shadow: 0 8px 24px rgba(0, 40, 100, .3);
+    transform: translateY(140%); transition: transform .25s ease;
+  }
+  .mobile-cta.show { transform: none; }
+}
+
+/* Phones: photo + cycling greeting replaces the big illustration */
+.hello-row { display: none; }
+@media (max-width: 860px) {
+  .hero-art { display: none; }
+  .hello-row { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+  .hello-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; flex: none; }
+  .hello-bubble {
+    margin: 0; background: #fff; border-radius: 18px; border-bottom-left-radius: 4px;
+    padding: 10px 16px; font-weight: 600; box-shadow: 0 8px 22px rgba(0,0,0,.07);
+  }
+  .hello-text { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+  .hello-text.out { opacity: 0; transform: translateY(4px); }
+}
+
+/* Phones: more breathing room in the banner */
+@media (max-width: 860px) {
+  .hero { padding: 44px 0 56px; }
+  .eyebrow { margin-bottom: 1em; }
+  h1 { margin-bottom: .6em; }
+  .actions { margin: 34px 0 26px; gap: 14px; }
+  .hello-row { margin-top: 40px; }
+}
+
+/* Header: blue/yellow stripe on top + yellow brush stroke behind a bigger logo */
+.stripe { height: 6px; background: linear-gradient(90deg, var(--blue) 50%, var(--yellow) 50%); }
+.topbar-inner { height: 84px; }
+.brand { position: relative; display: block; }
+.brand img { position: relative; height: 58px; width: auto; }
+.swoosh { position: absolute; left: -10px; top: 6px; width: calc(100% + 44px); height: 100%; }
+section { scroll-margin-top: 90px; }
+@media (max-width: 600px) {
+  .topbar-inner { height: 78px; }
+  .brand img { height: 52px; }
+  .swoosh { width: calc(100% + 30px); }
+}
+
+/* Phones: compact drawn mascot + greetings (replaces the big illustration) */
+.mini-hello { display: none; }
+@media (max-width: 860px) {
+  .hello-row { display: none !important; }
+  .mini-hello { display: flex; align-items: flex-end; gap: 14px; margin-top: 36px; }
+  .mini-mascot { width: 96px; height: auto; flex: none; }
+  .mini-bubbles { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; padding-bottom: 6px; }
+  .mb { background: #fff; border-radius: 14px; border-bottom-left-radius: 4px; padding: 6px 12px; font-weight: 600; font-size: .82rem; box-shadow: 0 6px 16px rgba(0,0,0,.07); white-space: nowrap; }
+  .mb2 { background: var(--blue); color: #fff; margin-left: 22px; }
+}
+
+/* Phones: mascot centred, one greeting bubble that cycles languages */
+@media (max-width: 860px) {
+  .mini-hello { flex-direction: column; align-items: center; gap: 10px; }
+  .mini-mascot { width: 110px; }
+  .mini-bubble {
+    margin: 0; position: relative; background: #fff; border-radius: 16px; padding: 9px 18px;
+    font-weight: 600; font-size: .92rem; box-shadow: 0 6px 16px rgba(0,0,0,.07); min-width: 190px; text-align: center;
+  }
+  .mini-bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px;
+    background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 2px;
+  }
+}
+
+/* Phones: stronger top line, text inset a little, smaller centred mascot */
+@media (max-width: 600px) {
+  .hero .eyebrow {
+    font-family: "Montserrat", sans-serif; font-weight: 700; font-size: .86rem;
+    letter-spacing: .08em; color: var(--blue);
+  }
+  .hero .eyebrow, .hero h1, .hero .lead { padding-left: 8px; padding-right: 4px; }
+  .hero { padding-bottom: 44px; }
+  .mini-hello { margin-top: 44px; gap: 8px; }
+  .mini-mascot { width: 92px; }
+  .mini-bubble { font-size: .84rem; padding: 8px 16px; min-width: 168px; }
+}
+
+/* Phones: evenly spread tags, smaller centred buttons, bigger intro text */
+@media (max-width: 600px) {
+  .hero .lead { font-size: 1.1rem; }
+  .actions { align-items: center; }
+  .actions .btn { width: 86%; max-width: 320px; padding: 11px 18px; font-size: .92rem; }
+  .badges { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  .badges li { padding: 5px 11px; font-size: .8rem; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .actions .btn-primary { border: 2px solid transparent; }
+}
+
+/* Phones: tags closer, bigger/bolder logo, buttons+tags and mascot a bit lower */
+@media (max-width: 600px) {
+  .badges { justify-content: center; gap: 8px; }
+  .brand img { height: 57px; filter: drop-shadow(.35px 0 0 #0057B7) drop-shadow(-.35px 0 0 #0057B7) drop-shadow(0 .35px 0 #0057B7); }
+  .actions { margin-top: 42px; }
+  .mini-hello { margin-top: 52px; }
+}
+
+/* Phones, Ukrainian only: mascot one step higher */
+@media (max-width: 600px) {
+  html[lang="uk"] .mini-hello { margin-top: 44px; }
+}
+@media (max-width: 600px) {
+  html[lang="uk"] .hero { padding-top: 28px; }
+}
+
+/* Phones: "Who I am" and "My objectives" each fill one screen, content centred */
+@media (max-width: 600px) {
+  #about, #goals {
+    min-height: calc(100svh - 84px);
+    display: flex; align-items: center;
+    padding: 32px 0;
+  }
+  #about > .wrap, #goals > .wrap { width: 100%; }
+  #about .photo { width: 230px; height: 230px; }
+  #goals .grid.three { gap: 12px; margin-top: 18px; }
+  #goals .card { padding: 18px 20px; }
+}
+@media (max-width: 600px) {
+  #about, #goals { padding: 20px 0; }
+  #about .about { gap: 16px; }
+  #about .photo { width: 205px; height: 205px; }
+  #about h2 { margin-bottom: .35em; }
+  #about p { font-size: .95rem; line-height: 1.5; margin-bottom: .7em; }
+  #goals h2 { margin-bottom: 0; }
+  #goals .card { padding: 14px 18px; }
+  #goals .num { display: inline; margin: 0 8px 0 0; }
+  #goals .card h3 { display: inline; font-size: 1.08rem; }
+  #goals .card p { margin-top: 6px; font-size: .93rem; line-height: 1.45; }
+}
+@media (max-width: 600px) { #about .photo { width: 220px; height: 220px; } }
+
+/* Phones: spread the content of the two full-screen sections evenly (no empty bands) */
+@media (max-width: 600px) {
+  #about, #goals { align-items: stretch; padding: 22px 0; }
+  #about > .wrap, #goals > .wrap { display: flex; flex-direction: column; }
+  #about .about { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; gap: 0; }
+  #about .photo { align-self: center; width: 232px; height: 232px; }
+  #goals h2 { margin: 6px 0 14px; }
+  #goals .grid.three { flex: 1; margin-top: 0; grid-auto-rows: 1fr; gap: 14px; }
+  #goals .card { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: 600px) {
+  #about { padding: 14px 0; }
+  #about .photo { width: 210px; height: 210px; }
+}
+@media (max-width: 600px) {
+  #goals .card { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: baseline; column-gap: 8px; }
+  #goals .num { margin: 0; }
+  #goals .card p { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  #about .about > div { padding: 0 12px; }
+  #goals > .wrap { padding: 0 22px; }
+  #goals .card { padding: 16px 22px; }
+  #goals .card h3 { font-size: 1.16rem; }
+  #goals .num { font-size: .9rem; }
+  #goals .card p { font-size: 1rem; line-height: 1.5; }
+}
+@media (max-width: 600px) {
+  #goals .card h3 { font-size: 1.12rem; }
+  #goals .card p { font-size: .97rem; line-height: 1.45; }
+  #goals .card { padding: 14px 22px; }
+  #goals .grid.three { gap: 12px; }
+}
+@media (max-width: 600px) {
+  #about .about > *, #goals .grid.three, #goals h2 { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+  #goals .card .num, #goals .card h3 { position: relative; top: -16px; }
+}
+@media (max-width: 600px) {
+  #goals .card .num, #goals .card h3 { top: 0; }
+  #goals .card { align-content: start; padding-top: 18px; }
+  #goals .card p { margin-top: 10px; }
+}
+@media (max-width: 600px) {
+  #goals .card { padding-bottom: 6px; }
+  #goals .card p { margin-top: 8px; }
+  #about h2 { margin-bottom: 14px; }
+}
+@media (max-width: 600px) {
+  /* Objectives: cards keep their size; bigger text, centred with equal space above and below */
+  #goals .card { align-content: center; padding: 14px 22px; }
+  #goals .card h3 { font-size: 1.2rem; }
+  #goals .num { font-size: .95rem; }
+  #goals .card p { margin-top: 8px; font-size: 1.04rem; line-height: 1.45; }
+  /* Who I am: photo + text moved up together */
+  #about .about { position: relative; top: -16px; }
+}
+@media (max-width: 600px) {
+  html[lang="uk"] #goals .card h3 { font-size: 1.12rem; }
+  html[lang="uk"] #goals .card p { font-size: .98rem; }
+}
+@media (max-width: 600px) { html[lang="uk"] #goals .card { padding-top: 12px; padding-bottom: 12px; } }
+@media (max-width: 600px) { #about .about p { position: relative; top: 24px; } }
+
+/* Phones, "Who I am": text first, photo below; handwritten heading; bigger photo, thinner ring */
+@media (max-width: 600px) {
+  #about .about { top: 0; }
+  #about .about p { top: 0; }
+  #about .about > div { order: 1; }
+  #about .photo { order: 2; width: 226px; height: 226px; border-width: 5px; }
+  #about h2 { font-family: "Caveat", cursive; font-weight: 700; font-size: 2.5rem; line-height: 1; margin-bottom: 12px; color: var(--blue); }
+}
+@media (max-width: 600px) {
+  #about { padding: 6px 0; }
+  #about h2 { margin-bottom: 8px; }
+  #about p { margin-bottom: .5em; }
+}
+
+/* Phones: real even spacing. Every block in these two screens gets the same gap. */
+@media (max-width: 600px) {
+  /* Who I am: heading, paragraph, paragraph, photo spread evenly */
+  #about { padding: 10px 0; }
+  #about .about { justify-content: space-evenly; }
+  #about .about > div { display: contents; }
+  #about h2, #about .about p { order: 1; margin: 0; padding: 0 12px; top: 0; }
+  #about .photo { order: 2; }
+  #about h2 { font-size: 3rem; }
+
+  /* My objectives: cards only as tall as their text, heading + cards spread evenly */
+  #goals { padding: 10px 0; }
+  #goals > .wrap { justify-content: space-evenly; }
+  #goals .grid.three { display: contents; }
+  #goals h2 { margin: 0; }
+  #goals .card, html[lang="uk"] #goals .card { flex: none; padding: 18px 22px; align-content: start; }
+}
+@media (max-width: 600px) {
+  #about { padding: 2px 0; }
+  #about .about p { font-size: .9rem; line-height: 1.45; }
+}
+@media (max-width: 600px) {
+  /* paragraphs stay together as one block; heading, text block and photo spread evenly */
+  #about .about-text { order: 1; padding: 0 12px; }
+  #about .about .about-text p { padding: 0; margin: 0; }
+  #about .about .about-text p + p { margin-top: .7em; }
+  #about .photo { width: 244px; height: 244px; }
+}
+@media (max-width: 600px) {
+  #goals .card, html[lang="uk"] #goals .card { align-content: center; }
+  html[lang="en"] .ig { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+@media (max-width: 600px) { html[lang="uk"] #goals .card { padding-top: 12px; padding-bottom: 12px; } }
+
+/* Desktop: mascot + greetings 3 points (24 px) further right, away from the text */
+@media (min-width: 861px) { .hero-art { left: 24px; } }
+@media (min-width: 861px) {
+  .hero-art { left: 48px; }
+  /* greetings 24 px closer to each other, keeping the last one just above the mascot */
+  .b1 { top: 48px; }
+  .b2 { top: 88px; }
+  .b3 { top: 128px; }
+}
+
+/* "Who I am" quick facts (desktop/tablet); hidden on phones to keep the one-screen layout */
+.about { grid-template-columns: 300px 1fr; }
+.about .photo { width: 300px; height: 300px; }
+.facts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.facts li { display: flex; align-items: center; gap: 10px; background: var(--yellow-soft); border-radius: 12px; padding: 10px 14px; font-weight: 500; font-size: .95rem; }
+.fi { font-size: 1.1rem; line-height: 1; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about .photo { width: 240px; height: 240px; } }
+@media (max-width: 600px) { .facts { display: none; } #about .photo { width: 244px; height: 244px; } }
+
+/* "Who I am": long bio on desktop/tablet, short bio on phones */
+.bio-short { display: none; }
+.about-text .bio-long + .bio-long { margin-top: .8em; }
+@media (max-width: 600px) {
+  .bio-long { display: none !important; }
+  .bio-short { display: block; }
+}
+
+/* Desktop "Who I am": no fact tiles, bigger photo, more space between photo and text */
+@media (min-width: 861px) {
+  .about { grid-template-columns: 332px 1fr; gap: 80px; }
+  .about .photo { width: 332px; height: 332px; }
+}
+
+/* Desktop "Who I am": handwritten heading like on phones, 24 px more space under it, comfortable margins */
+@media (min-width: 861px) {
+  #about { padding: 100px 0; }
+  #about .about { align-items: center; }
+  #about .about > div { max-width: 640px; }
+  #about h2 { font-family: "Caveat", cursive; font-weight: 700; font-size: 3.6rem; line-height: 1; color: var(--blue); margin: 0 0 calc(.5em + 24px); }
+}
+@media (min-width: 861px) {
+  .b1, .b3 { left: 16px; }
+  .b2 { right: 16px; }
+}
+@media (min-width: 861px) { .b3 { left: 48px; } }
+@media (min-width: 861px) { .b2 { top: 80px; right: 40px; } }
+
+/* Desktop hero: more breathing room between intro, buttons and tags */
+@media (min-width: 861px) {
+  .hero .lead { margin-bottom: 0; }
+  .actions { margin: 40px 0 34px; gap: 18px; }
+  .actions .btn-primary { border: 2px solid transparent; }
+  .badges { gap: 12px; }
+  .badges li { padding: 7px 18px; }
+}
+/* Desktop, Spanish only: shorter headline, so spread the 63 px difference to match the English banner height */
+@media (min-width: 861px) {
+  html[lang="es"] .hero h1 { margin-bottom: calc(.5em + 16px); }
+  html[lang="es"] .actions { margin: 64px 0 57px; }
+}
+/* Desktop logo: bigger and bolder, like the phone version */
+@media (min-width: 601px) {
+  .topbar-inner { height: 90px; }
+  .brand img { height: 64px; filter: drop-shadow(.4px 0 0 #0057B7) drop-shadow(-.4px 0 0 #0057B7) drop-shadow(0 .4px 0 #0057B7); }
+  section { scroll-margin-top: 100px; }
+}
+/* Desktop logo stretched ~15% wider */
+@media (min-width: 601px) { .brand img { width: 196px; height: 64px; } }
+@media (min-width: 601px) { .brand img { width: 225px; } }
