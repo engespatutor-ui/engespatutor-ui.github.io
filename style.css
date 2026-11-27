@@ -520,3 +520,9 @@ section { scroll-margin-top: 90px; }
 /* Desktop logo stretched ~15% wider */
 @media (min-width: 601px) { .brand img { width: 196px; height: 64px; } }
 @media (min-width: 601px) { .brand img { width: 225px; } }
+
+/* Footer Telegram link */
+.tg { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 600; }
+.tg:hover span { text-decoration: underline; }
+.tg-icon { width: 30px; height: 30px; flex: none; }
+@media (max-width: 600px) { .footer-inner { gap: 16px; } }
