@@ -4,6 +4,21 @@ const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 // Prices in USD. Replace null with a number, e.g. single: 15
 const PRICES = { single: null, pack5: null, pack10: null };
 
+// Calendly pages for each lesson type (both the same page for now)
+const TRIAL_BOOKING_URL = BOOKING_URL;
+const CLASS_BOOKING_URL = BOOKING_URL;
+
+// Your free half-hour slots each week, in LIMA time, between 07:00 and 21:30.
+// Example: mon: ["09:00", "09:30", "18:30"]. Leave a day empty [] if you're not available.
+// The calendar shows them in Peru time (EN, ES) and Ukraine time (UA).
+const AVAILABILITY = { mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] };
+// Times already booked (they show as taken on every language), e.g. "2026-12-01T14:00:00-05:00"
+const BOOKED = [];
+// Calendly connector address (see the engespatutor-calendly folder). Leave "" until it's set up.
+// Same as Calendly's "minimum notice": times sooner than this aren't shown
+const MIN_NOTICE_HOURS = 4;
+const BUSY_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/busy";
+
 // ===== Light / dark theme =====
 // Starts from the visitor's saved choice, otherwise their device setting. ?theme=dark|light forces one.
 function currentTheme() {
@@ -43,6 +58,11 @@ const T = {
     "offer.2t": "Group lessons", "offer.2d": "Learn with others and practise real conversation together.",
     "offer.3t": "Business English", "offer.3d": "Meetings, emails and presentations for your work.",
     "offer.4t": "Flexible schedule", "offer.4d": "Book lesson times that fit your routine.", "offer.4cta": "See available times →",
+    "cal.tz": "Peru time (Lima)", "cal.soon": "Available times coming soon. Book a free trial lesson and we'll find a time that works for you.",
+    "cal.more": "↓ More times until 22:00",
+    "how.1": "Choose Trial lesson, or Class if you already study with me. Pick your colour with the arrow next to Class.",
+    "how.2": "Tap a free time in the calendar.", "how.3": "Press \u201cBook this time\u201d, then add your name and email on the next page. You'll get the lesson link by email.",
+    "how.notice": "Please book at least 4 hours ahead.", "how.note": "Striped times are already taken.", "cal.trial": "Trial lesson", "cal.class": "Class", "cal.color": "Choose your colour", "cal.pick": "Pick a free time in the calendar.", "cal.book": "Book this time →",
     "spanish.title": "I also teach Spanish",
     "spanish.p": "Spanish is my native language, and I teach it the same way I teach English: conversation first, in Spanish from the very first minute, adapted to your level and goals.",
     "spanish.l1": "Beginner to advanced", "spanish.l2": "Individual or group lessons", "spanish.l3": "Ask about it in your free trial lesson",
@@ -63,7 +83,7 @@ const T = {
     "hero.eyebrow": "Clases de inglés online para adultos",
     "hero.title": "Habla inglés con confianza desde tu primera clase.",
     "hero.sub": "Clases individuales y grupales según tus metas y necesidades, con enfoque en la conversación y un horario flexible a tu ritmo.",
-    "cta.book": "Reserva una clase de prueba gratis", "cta.prices": "Ver precios",
+    "cta.book": "Clase de prueba gratis", "cta.prices": "Ver precios",
     "badge.tefl": "Certificación TEFL", "badge.online": "100% online",
     "about.title": "Quién soy",
     "about.p1": "Hola, soy Arturo, profesor de inglés con certificación TEFL, de Lima, Perú, y con el español como lengua materna. Enseño inglés online a adultos (y también a algunos más jóvenes), desde cero hasta nivel avanzado (A1–C1).",
@@ -78,6 +98,11 @@ const T = {
     "offer.2t": "Clases grupales", "offer.2d": "Aprende con otros y practica conversación real.",
     "offer.3t": "Inglés para negocios", "offer.3d": "Reuniones, correos y presentaciones para tu trabajo.",
     "offer.4t": "Horario flexible", "offer.4d": "Reserva en los horarios que mejor te vengan.", "offer.4cta": "Ver horarios disponibles →",
+    "cal.tz": "Hora de Perú (Lima)", "cal.soon": "Horarios disponibles muy pronto. Reserva una clase de prueba gratis y buscamos un horario que te venga bien.",
+    "cal.more": "↓ Más horarios hasta las 22:00",
+    "how.1": "Elige Clase de prueba, o Clase si ya estudias conmigo. Escoge tu color con la flecha junto a Clase.",
+    "how.2": "Toca un horario libre en el calendario.", "how.3": "Pulsa \u201cReservar este horario\u201d y en la siguiente página añade tu nombre y email. Recibirás el enlace de la clase por email.",
+    "how.notice": "Reserva con al menos 4 horas de antelación.", "how.note": "Los horarios rayados ya están ocupados.", "cal.trial": "Clase de prueba", "cal.class": "Clase", "cal.color": "Elige tu color", "cal.pick": "Elige un horario libre en el calendario.", "cal.book": "Reservar este horario →",
     "spanish.title": "", "spanish.p": "", "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "prices.title": "Precios",
     "prices.sub": "Tarifas sencillas en dólares (USD). Tu primera clase es de prueba y gratis.",
@@ -111,6 +136,11 @@ const T = {
     "offer.2t": "Групові уроки", "offer.2d": "Навчайся разом з іншими та практикуй живу розмову.",
     "offer.3t": "Бізнес-англійська", "offer.3d": "Зустрічі, листи й презентації для роботи.",
     "offer.4t": "Гнучкий розклад", "offer.4d": "Обирай час уроків, який підходить саме тобі.", "offer.4cta": "Переглянути вільний час →",
+    "cal.tz": "Час за Києвом (Україна)", "cal.soon": "Вільний час з'явиться зовсім скоро. Запишись на безкоштовний пробний урок, і ми знайдемо зручний час.",
+    "cal.more": "↓ Більше часу до 22:00",
+    "how.1": "Обери Пробний урок або Урок, якщо ти вже навчаєшся зі мною. Свій колір обирай стрілкою поруч з «Урок».",
+    "how.2": "Натисни на вільний час у календарі.", "how.3": "Натисни «Записатися на цей час» і на наступній сторінці додай ім'я та email. Посилання на урок прийде на пошту.",
+    "how.notice": "Записуйся щонайменше за 4 години до уроку.", "how.note": "Заштриховані години вже зайняті.", "cal.trial": "Пробний урок", "cal.class": "Урок", "cal.color": "Обери свій колір", "cal.pick": "Обери вільний час у календарі.", "cal.book": "Записатися на цей час →",
     "spanish.title": "Також викладаю іспанську",
     "spanish.p": "Іспанська — моя рідна мова. Хочеш її вивчати? Запитай про це на безкоштовному пробному уроці.",
     "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
@@ -164,7 +194,220 @@ function setLang(lang) {
   const ht = document.querySelector(".hello-text");
   if (ht) ht.textContent = HELLOS[lang];
   equalizeGoalCards();
+  renderCalendar();
 }
+
+// ===== Week calendar (7:00–22:00, half-hour rows) =====
+// EN + ES show Peru time, UA shows Ukraine time. Every page reads the same AVAILABILITY and BOOKED
+// lists, so a time taken in one language is taken in all of them.
+const CAL_ZONES = { en: "America/Lima", es: "America/Lima", uk: "Europe/Kyiv" };
+const LOCALES = { en: "en-GB", es: "es-ES", uk: "uk-UA" };
+const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const CAL_START = 7 * 60, CAL_END = 22 * 60, CAL_STEP = 30; // minutes
+const TRIAL_COLOR = "#FFD500";
+const CLASS_COLORS = [
+  ["#E63946", "Red"], ["#F4845F", "Coral"], ["#F79D3B", "Orange"], ["#E9B949", "Gold"], ["#A7C957", "Olive"],
+  ["#43AA8B", "Green"], ["#06D6A0", "Mint"], ["#2A9D8F", "Teal"], ["#4CC9F0", "Sky"], ["#277DA1", "Ocean"],
+  ["#4361EE", "Blue"], ["#3A0CA3", "Indigo"], ["#7209B7", "Purple"], ["#B5179E", "Magenta"], ["#F72585", "Pink"],
+  ["#FF99C8", "Rose"], ["#9C6644", "Brown"], ["#264653", "Slate"], ["#6C757D", "Grey"], ["#14213D", "Navy"]
+];
+
+// Busy periods as [start, end] in ms: your BOOKED list, plus Calendly bookings once the connector answers
+let busyRanges = BOOKED.map(b => { const s = Date.parse(b); return [s, s + CAL_STEP * 60000]; });
+let calScrollKey = ""; // phone: jump to the first free time once per week/language shown
+let calMode = "trial";
+let calColor = CLASS_COLORS[10][0];
+let calPicked = null; // timestamp (ms) of the chosen slot
+try {
+  const c = localStorage.getItem("classColor"); if (CLASS_COLORS.some(x => x[0] === c)) calColor = c;
+  const m = localStorage.getItem("lessonMode"); if (m === "trial" || m === "class") calMode = m;
+} catch (e) {}
+
+// Wall-clock parts of a moment in a time zone
+function zoneParts(ms, zone) {
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" })
+    .formatToParts(new Date(ms)).forEach(x => { p[x.type] = x.value; });
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, wd: p.weekday.slice(0, 3).toLowerCase() };
+}
+// The real moment for a wall-clock time in a time zone (handles summer/winter time)
+function zoneToMs(y, m, d, minutes, zone) {
+  const guess = Date.UTC(y, m - 1, d, 0, minutes);
+  let ms = guess;
+  for (let i = 0; i < 2; i++) {
+    const p = zoneParts(ms, zone);
+    const shown = Date.UTC(p.y, p.m - 1, p.d, p.h, p.min);
+    ms += guess - shown;
+  }
+  return ms;
+}
+// "open" (free to book), "taken" (one of your hours, already booked) or "" (not one of your hours)
+function slotState(ms) {
+  if (ms <= Date.now() + MIN_NOTICE_HOURS * 3600000) return "";
+  const p = zoneParts(ms, "America/Lima"); // AVAILABILITY is written in Lima time
+  const hhmm = String(p.h).padStart(2, "0") + ":" + String(p.min).padStart(2, "0");
+  if (!(AVAILABILITY[p.wd] || []).includes(hhmm)) return "";
+  const end = ms + CAL_STEP * 60000;
+  return busyRanges.some(([s, e]) => ms < e && end > s) ? "taken" : "open";
+}
+function isOpen(ms) { return slotState(ms) === "open"; }
+function textOn(hex) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? "#14213D" : "#fff";
+}
+function slotColor() { return calMode === "trial" ? getComputedStyle(document.querySelector(".cal-box")).getPropertyValue("--trial").trim() || TRIAL_COLOR : calColor; }
+
+function renderCalendar() {
+  const box = document.querySelector(".cal-box");
+  if (!box) return;
+  const lang = document.documentElement.lang || "en";
+  const t = T[lang], loc = LOCALES[lang] || "en-GB", zone = CAL_ZONES[lang] || "America/Lima";
+
+  // Mode buttons + colour
+  box.style.setProperty("--pick", calColor);
+  box.style.setProperty("--slot", slotColor());
+  box.querySelectorAll(".mode-btn").forEach(b => { const on = b.dataset.mode === calMode; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
+  box.querySelector(".color-toggle").setAttribute("aria-label", t["cal.color"]);
+  box.querySelectorAll(".swatch").forEach(s => s.setAttribute("aria-checked", s.dataset.color === calColor));
+
+  // Monday to Saturday, no dates: each column is the NEXT upcoming day of that name
+  // (today included), in the page's time zone
+  const now = zoneParts(Date.now(), zone);
+  const todayIdx = DAY_KEYS.indexOf(now.wd);
+  const days = [1, 2, 3, 4, 5, 6].map(wd => {
+    const ahead = (wd - todayIdx + 7) % 7;
+    const u = new Date(Date.UTC(now.y, now.m - 1, now.d + ahead));
+    return { y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate(), date: u, today: ahead === 0 };
+  });
+  box.querySelector(".tz-note").textContent = t["cal.tz"];
+
+  // Grid: header row, then one row per half hour
+  const grid = box.querySelector(".cal-grid");
+  const fmtWd = new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" });
+  const fmtFull = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", timeZone: zone });
+  const fmtDayName = new Intl.DateTimeFormat(loc, { weekday: "long", timeZone: zone });
+  const fmtTime = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone });
+  const frag = document.createDocumentFragment();
+  const corner = document.createElement("div"); corner.className = "cal-corner"; frag.appendChild(corner);
+  days.forEach(day => {
+    const h = document.createElement("div");
+    h.className = "cal-dh" + (day.today ? " today" : "");
+    h.innerHTML = "<b></b>";
+    h.firstChild.textContent = fmtWd.format(day.date).replace(".", "");
+    frag.appendChild(h);
+  });
+  let anyOpen = false;
+  for (let min = CAL_START; min < CAL_END; min += CAL_STEP) {
+    const lbl = document.createElement("div");
+    lbl.className = "cal-time" + (min % 60 ? " half" : "");
+    lbl.textContent = Math.floor(min / 60) + ":" + String(min % 60).padStart(2, "0");
+    frag.appendChild(lbl);
+    days.forEach(day => {
+      const ms = zoneToMs(day.y, day.m, day.d, min, zone);
+      const state = slotState(ms);
+      const open = state === "open", taken = state === "taken";
+      if (open) anyOpen = true;
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = "cal-cell" + (open ? " open" : taken ? " taken" : "") + (open && ms === calPicked ? " selected" : "");
+      c.disabled = !open;
+      c.setAttribute("aria-label", fmtFull.format(ms) + ", " + fmtTime.format(ms));
+      if (open) c.addEventListener("click", () => { calPicked = ms; renderCalendar(); });
+      frag.appendChild(c);
+    });
+  }
+  grid.replaceChildren(frag);
+  box.querySelector(".cal-soon").hidden = anyOpen;
+
+  // Phones: open the scroll window at the first free time (else at the top)
+  const wrap = box.querySelector(".cal-grid-wrap");
+  const key = lang;
+  if (key !== calScrollKey) {
+    calScrollKey = key;
+    const cells = [...grid.querySelectorAll(".cal-cell")];
+    const firstOpen = cells.findIndex(c => c.classList.contains("open"));
+    if (firstOpen >= 0 && wrap.scrollHeight > wrap.clientHeight) {
+      const row = cells[firstOpen].offsetTop - grid.querySelector(".cal-dh").offsetHeight - 4;
+      wrap.scrollTop = Math.max(0, row);
+    } else {
+      wrap.scrollTop = 0;
+    }
+  }
+  updateCalEnd();
+
+  // Footer: what's picked, then the name field + book button
+  const pick = box.querySelector(".cal-pick"), form = box.querySelector(".cal-form");
+  const book = box.querySelector(".cal-book");
+  book.textContent = t["cal.book"];
+  if (calPicked && isOpen(calPicked)) {
+    pick.innerHTML = "";
+    const b = document.createElement("b");
+    b.textContent = (calMode === "trial" ? t["cal.trial"] : t["cal.class"]) + " · ";
+    pick.append(b, fmtDayName.format(calPicked) + ", " + fmtTime.format(calPicked));
+    const p = zoneParts(calPicked, zone), ds = p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
+    calBookUrl = (calMode === "trial" ? TRIAL_BOOKING_URL : CLASS_BOOKING_URL) + "?month=" + ds.slice(0, 7) + "&date=" + ds;
+    form.hidden = false;
+  } else {
+    calPicked = null;
+    calBookUrl = "";
+    pick.textContent = anyOpen ? t["cal.pick"] : "";
+    form.hidden = true;
+  }
+}
+let calBookUrl = "";
+
+// Hide the fade + "more times" hint once the bottom of the scroll window is reached
+function updateCalEnd() {
+  const wrap = document.querySelector(".cal-grid-wrap");
+  if (!wrap) return;
+  wrap.parentElement.classList.toggle("at-end", wrap.scrollTop + wrap.clientHeight >= wrap.scrollHeight - 4);
+}
+
+// Colour swatches (built once)
+(function initCalendar() {
+  const box = document.querySelector(".cal-box");
+  if (!box) return;
+  const sw = box.querySelector(".swatches"), menu = box.querySelector(".color-menu"), toggle = box.querySelector(".color-toggle");
+  sw.setAttribute("role", "radiogroup");
+  CLASS_COLORS.forEach(([hex, name]) => {
+    const s = document.createElement("button");
+    s.type = "button"; s.className = "swatch"; s.dataset.color = hex; s.style.background = hex;
+    s.setAttribute("role", "radio"); s.setAttribute("aria-label", name);
+    s.addEventListener("click", () => {
+      calColor = hex; calMode = "class";
+      try { localStorage.setItem("classColor", hex); localStorage.setItem("lessonMode", "class"); } catch (e) {}
+      closeMenu(); renderCalendar();
+    });
+    sw.appendChild(s);
+  });
+  function closeMenu() { menu.hidden = true; toggle.setAttribute("aria-expanded", "false"); }
+  toggle.addEventListener("click", e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; toggle.setAttribute("aria-expanded", open); });
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+  box.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
+    calMode = b.dataset.mode;
+    try { localStorage.setItem("lessonMode", calMode); } catch (e) {}
+    renderCalendar();
+  }));
+  box.querySelector(".cal-grid-wrap").addEventListener("scroll", updateCalEnd, { passive: true });
+
+  // "Book this time" opens Calendly on the chosen date (name and email are asked there)
+  box.querySelector(".cal-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (calBookUrl) window.open(calBookUrl, "_blank", "noopener");
+  });
+  window.addEventListener("resize", updateCalEnd);
+
+  // Calendly bookings (through the connector) mark those times as taken on every language page
+  if (BUSY_URL) {
+    fetch(BUSY_URL).then(r => (r.ok ? r.json() : null)).then(d => {
+      if (!d || !Array.isArray(d.busy)) return;
+      const extra = d.busy.map(b => [Date.parse(b.start), Date.parse(b.end)]).filter(([a, b]) => a < b);
+      busyRanges = busyRanges.concat(extra);
+      renderCalendar();
+    }).catch(() => {});
+  }
+})();
 
 // Phones: make the three objective cards the same height as the tallest one
 function equalizeGoalCards() {

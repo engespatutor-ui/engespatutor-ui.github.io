@@ -103,23 +103,148 @@ section { scroll-margin-top: 68px; }
 .photo-card img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; filter: saturate(.85); }
 .photo-card-body { padding: 22px 26px 26px; border-top: 4px solid var(--yellow); }
 
-/* Flexible schedule strip */
-.flex-strip {
-  margin-top: 28px; display: flex; align-items: center; gap: 22px;
-  background: var(--yellow-soft); border-radius: var(--radius); padding: 14px 28px 0 20px;
-}
-.mascot { width: 120px; height: auto; flex: none; align-self: flex-end; display: block; }
-.flex-text { flex: 1; padding: 14px 0 18px; }
-.flex-text h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-.flex-text p { margin: 0; color: var(--muted); }
+/* Free trial button under the lesson cards */
+.offer-cta { text-align: center; margin-top: 32px; }
+
+/* Flexible schedule panel: mascot + text on top, week calendar below */
+.schedule { margin-top: 32px; background: var(--yellow-soft); border-radius: var(--radius); padding: 24px 28px 28px; }
+.schedule-info { display: flex; align-items: flex-end; gap: 18px; }
+.schedule-text { padding-bottom: 18px; }
+.schedule-text h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.schedule-text p { margin: 0; color: var(--muted); }
+.mascot { width: 116px; height: auto; display: block; flex: none; margin-left: 12px; position: relative; z-index: 1; margin-bottom: -2px; }
 .cal { width: 24px; height: 24px; fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.flex-link { color: var(--blue); font-weight: 600; text-decoration: none; white-space: nowrap; padding-bottom: 14px; align-self: center; }
-.flex-link:hover { text-decoration: underline; }
+
+.cal-box {
+  --trial: #FFD500; --pick: #4361EE;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 16px;
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: 0 10px 30px rgba(20, 33, 61, .06);
+}
+
+/* Trial / Class switch */
+.cal-modes { display: flex; gap: 10px; flex-wrap: wrap; }
+.mode-class { position: relative; display: flex; }
+.mode-btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: transparent;
+  color: var(--ink); font: 600 .9rem "Inter", sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.mode-btn .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.mode-btn[data-mode="trial"] .dot { background: var(--trial); }
+.mode-btn[data-mode="class"] .dot { background: var(--pick); }
+.mode-btn:hover { border-color: var(--muted); }
+.mode-btn.active { border-color: var(--ink); background: color-mix(in srgb, var(--slot) 18%, var(--card)); }
+.mode-class .mode-btn { border-radius: 999px 0 0 999px; border-right-width: 0; padding-right: 12px; }
+.color-toggle {
+  border: 1.5px solid var(--line); border-radius: 0 999px 999px 0; background: transparent; cursor: pointer;
+  width: 38px; display: grid; place-items: center; padding: 0;
+}
+.mode-class:has(.mode-btn.active) .mode-btn, .mode-class:has(.mode-btn.active) .color-toggle { border-color: var(--ink); background: color-mix(in srgb, var(--slot) 18%, var(--card)); }
+.color-toggle:hover { border-color: var(--muted); }
+.chev { width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.color-toggle[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
+.color-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 5; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px 14px; box-shadow: 0 14px 34px rgba(20, 33, 61, .16); width: 236px;
+}
+.color-title { margin: 0 0 10px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.swatch {
+  width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: transform .12s;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+
+/* Week header */
+.cal-head { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cal-title { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cal-range { font-family: "Montserrat", system-ui, sans-serif; font-weight: 700; font-size: 1rem; }
+.tz-note { font-size: .82rem; color: var(--muted); }
+.cal-nav {
+  width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; flex: none;
+  color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 2px;
+}
+.cal-nav:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.cal-nav:disabled { opacity: .35; cursor: default; }
+
+/* Week grid: hours on the left, days across */
+.cal-scroll { position: relative; }
+.cal-grid-wrap { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.cal-grid { display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); }
+.cal-grid > * { border-bottom: 1px solid var(--line); }
+.cal-more { display: none; }
+.cal-dh {
+  position: relative; z-index: 2; background: var(--card); padding: 8px 2px 7px; text-align: center;
+  font-size: .72rem; color: var(--muted); line-height: 1.25; border-bottom: 1.5px solid var(--line);
+}
+.cal-dh b { display: block; font: 700 1rem "Montserrat", sans-serif; color: var(--ink); }
+.cal-dh.today b { color: var(--blue); }
+.cal-corner { position: relative; z-index: 2; background: var(--card); border-bottom: 1.5px solid var(--line); }
+.cal-time { font-size: .72rem; color: var(--muted); text-align: right; padding: 0 8px 0 0; line-height: 20px; height: 20px; font-variant-numeric: tabular-nums; }
+.cal-time.half { visibility: hidden; } /* desktop: label full hours only */
+.cal-cell {
+  height: 20px; border: 0; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; padding: 1.5px 2px; cursor: default;
+}
+.cal-cell.open { cursor: pointer; }
+.cal-cell.open::before {
+  content: ""; display: block; height: 100%; border-radius: 5px; background: color-mix(in srgb, var(--blue) 10%, transparent);
+  transition: background .12s;
+}
+.cal-cell.open:hover::before { background: color-mix(in srgb, var(--slot, var(--blue)) 45%, transparent); }
+.cal-cell.taken::before {
+  content: ""; display: block; height: 100%; border-radius: 6px;
+  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--muted) 18%, transparent) 4px 6px);
+}
+.cal-cell.selected::before { background: var(--slot); box-shadow: 0 2px 8px color-mix(in srgb, var(--slot) 45%, transparent); }
+/* "Coming soon" banner above the grid (never covers it, so the grid still scrolls) */
+.cal-soon { display: flex; gap: 10px; align-items: flex-start; margin: 0; background: var(--yellow-soft); border-radius: 12px; padding: 10px 14px; font-size: .88rem; line-height: 1.45; }
+.cal-soon > span:first-child { font-size: 1.05rem; line-height: 1.3; }
+
+/* Footer: chosen time + book link */
+.cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 40px; }
+.cal-pick { margin: 0; font-size: .9rem; color: var(--muted); }
+.cal-pick b { color: var(--ink); }
+.cal-book {
+  text-decoration: none; font-weight: 600; font-size: .92rem; color: #fff; background: var(--blue);
+  padding: 9px 20px; border-radius: 999px; transition: transform .15s;
+}
+.cal-book:hover { transform: translateY(-1px); }
+
 @media (max-width: 600px) {
-  .flex-strip { flex-wrap: wrap; padding: 16px 18px 0; gap: 4px 14px; }
-  .mascot { width: 92px; order: 1; }
-  .flex-text { flex-basis: 100%; padding: 0; }
-  .flex-link { order: 2; flex: 1; min-width: 0; white-space: normal; padding: 0 0 26px; align-self: flex-end; }
+  .offer-cta .btn { display: block; width: 86%; max-width: 320px; margin: 0 auto; padding: 11px 18px; font-size: .92rem; }
+  .schedule { padding: 16px 12px 14px; margin-top: 24px; }
+  .schedule-info { gap: 10px; }
+  .schedule-text { padding-bottom: 14px; }
+  .schedule-text p { font-size: .94rem; }
+  .mascot { width: 84px; margin-left: 4px; }
+  .cal-box { padding: 12px 8px 12px; gap: 12px; }
+  .cal-modes { padding: 0 4px; gap: 8px; }
+  .mode-btn { font-size: .84rem; padding: 7px 12px; }
+  .color-toggle { width: 34px; }
+  .color-menu { width: 222px; padding: 12px; }
+  .swatches { gap: 9px; }
+  .swatch { width: 30px; height: 30px; }
+  .cal-grid { grid-template-columns: 38px repeat(6, minmax(0, 1fr)); }
+  .cal-dh { font-size: .64rem; padding: 6px 0 5px; }
+  .cal-dh b { font-size: .9rem; }
+  .cal-time { font-size: .64rem; padding-right: 4px; height: 28px; line-height: 28px; }
+  .cal-time.half { visibility: visible; opacity: .6; }
+  .cal-cell { height: 28px; padding: 2px 1.5px; }
+  /* Phone: scroll window that opens at the first free time, with a fade + hint */
+  .cal-grid-wrap { max-height: 336px; overflow-y: auto; overscroll-behavior: contain; }
+  .cal-dh, .cal-corner { position: sticky; top: 0; }
+  .cal-scroll::after {
+    content: ""; position: absolute; left: 1px; right: 1px; bottom: 1px; height: 56px; pointer-events: none; z-index: 3;
+    border-radius: 0 0 12px 12px; background: linear-gradient(to bottom, transparent, var(--card) 85%); transition: opacity .2s;
+  }
+  .cal-more {
+    display: block; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 4; pointer-events: none;
+    background: var(--ink); color: var(--bg); font-size: .74rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 33, 61, .2); transition: opacity .2s;
+  }
+  .cal-scroll.at-end::after, .cal-scroll.at-end .cal-more { opacity: 0; }
+  .cal-foot { padding: 0 4px; }
 }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -550,7 +675,19 @@ html[data-theme="dark"] .num, html[data-theme="dark"] #about h2, html[data-theme
 html[data-theme="dark"] .cal { stroke: #7FB0F5; }
 html[data-theme="dark"] .btn-primary { background: #2F6FCC; }
 html[data-theme="dark"] .mobile-cta { box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-html[data-theme="dark"] .flex-strip { background: var(--card); }
+html[data-theme="dark"] .schedule { background: var(--card); }
+html[data-theme="dark"] .cal-box { background: var(--bg); box-shadow: none; --trial: #F2B935; }
+html[data-theme="dark"] .cal-dh, html[data-theme="dark"] .cal-corner { background: var(--bg); }
+html[data-theme="dark"] .cal-dh.today b { color: #7FB0F5; }
+html[data-theme="dark"] .cal-cell.open::before { background: rgba(127, 176, 245, .12); }
+html[data-theme="dark"] .cal-cell.open:hover::before { background: color-mix(in srgb, var(--slot) 45%, transparent); }
+html[data-theme="dark"] .cal-cell.selected::before { background: var(--slot); }
+html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .mode-class:has(.mode-btn.active) .mode-btn, html[data-theme="dark"] .mode-class:has(.mode-btn.active) .color-toggle { background: color-mix(in srgb, var(--slot) 22%, var(--bg)); border-color: #EDF1F8; }
+html[data-theme="dark"] .color-menu { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+html[data-theme="dark"] .cal-soon { background: var(--card); }
+html[data-theme="dark"] .cal-scroll::after { background: linear-gradient(to bottom, transparent, var(--bg) 85%); }
+html[data-theme="dark"] .cal-book { background: #F2B935; color: #13203A; }
+html[data-theme="dark"] .cal-nav:hover:not(:disabled) { border-color: #7FB0F5; color: #7FB0F5; }
 
 
 /* Dark theme: everything dark, yellow used only as an accent */
@@ -569,7 +706,7 @@ html[data-theme="dark"] .hero h1 { color: #F2B935; }
 /* Dark: mascot drawings stay visible on navy */
 html[data-theme="dark"] .scene [fill="#14213D"], html[data-theme="dark"] .mini-mascot [fill="#14213D"], html[data-theme="dark"] .mascot [fill="#14213D"] { fill: #0A0F1C; }
 html[data-theme="dark"] .scene [stroke="#14213D"], html[data-theme="dark"] .mini-mascot [stroke="#14213D"], html[data-theme="dark"] .mascot [stroke="#14213D"] { stroke: #0A0F1C; }
-html[data-theme="dark"] .scene rect[width="144"], html[data-theme="dark"] .mini-mascot rect[width="144"] { fill: #2B3B5E; }
+html[data-theme="dark"] .scene rect[width="144"], html[data-theme="dark"] .mini-mascot rect[width="144"] { fill: #5A606B; stroke: rgba(255, 255, 255, .10); stroke-width: 1.5; }
 html[data-theme="dark"] .scene rect[width="430"], html[data-theme="dark"] .scene rect[width="240"], html[data-theme="dark"] .mini-mascot rect[width="240"] { fill: #7FA8E0; }
 
 /* Theme switch button */
@@ -588,3 +725,89 @@ html[data-theme="dark"] .theme-toggle { border-color: #7FA8E0; }
 html[data-theme="dark"] .btn-primary { background: #F2B935; color: #13203A; }
 html[data-theme="dark"] .btn-primary:hover { background: #FFC93F; }
 html[data-theme="dark"] .btn-ghost, html[data-theme="dark"] .hero .btn-ghost { border-color: #EDF1F8; color: #EDF1F8; }
+
+/* Booking buttons: handwritten label, brush underline, soft shine sweep */
+.btn.btn-hand {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.55rem; line-height: 27px; letter-spacing: .01em;
+  overflow: hidden; isolation: isolate;
+}
+.btn-hand:not(.mobile-cta) { position: relative; }
+.btn-hand span {
+  padding-bottom: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M4 6 C50 1, 150 1, 196 5' stroke='%23FFD500' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 7px no-repeat;
+}
+.btn-hand::before {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg); animation: btn-shine 3.2s ease-in-out infinite;
+}
+@keyframes btn-shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .btn-hand::before { animation: none; display: none; } }
+@media (max-width: 600px) { .btn.btn-hand { font-size: 1.42rem; line-height: 24px; } }
+/* On yellow / mustard buttons the underline turns navy */
+html[data-theme="dark"] .btn-hand.btn-primary span, html[data-theme="dark"] .btn-hand.btn-dark span {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M4 6 C50 1, 150 1, 196 5' stroke='%2313203A' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ===== Flexible schedule: how-to steps + name field ===== */
+.how-steps { list-style: none; counter-reset: step; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.how-steps li { counter-increment: step; position: relative; padding-left: 34px; font-size: .92rem; line-height: 1.45; color: var(--ink); }
+.how-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -1px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--blue); color: #fff; font: 700 .78rem "Montserrat", sans-serif; display: grid; place-items: center;
+}
+.schedule-text .how-note { margin: 14px 0 0; font-size: .84rem; color: var(--muted); }
+html[data-theme="dark"] .how-steps li::before { background: #F2B935; color: #13203A; }
+
+/* Desktop: steps + mascot on the left, calendar on the right; mascot points right */
+@media (min-width: 861px) {
+  .schedule { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; padding: 28px 28px 28px 30px; }
+  .schedule-info { flex-direction: column; align-items: stretch; gap: 0; }
+  .schedule-text { padding-bottom: 12px; }
+  .schedule .mascot { order: 2; margin: auto 0 -28px auto; width: 118px; }
+  .mascot .arm-down { display: none; }
+}
+/* Phones/tablets: title, steps, then mascot (pointing down) sitting on the calendar */
+@media (max-width: 860px) {
+  .mascot .arm-right { display: none; }
+  .schedule-info { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 12px; }
+  .schedule-text { display: contents; }
+  .schedule-text h3, .schedule-text > p:not(.how-note), .how-steps { grid-column: 1 / -1; }
+  .schedule .mascot { grid-column: 1; grid-row: 4; margin-left: 4px; }
+  .schedule-text .how-note { grid-column: 2; grid-row: 4; align-self: center; margin: 12px 0 14px; }
+  .how-steps { margin: 14px 0 4px; }
+}
+@media (max-width: 600px) {
+  .how-steps li { font-size: .9rem; padding-left: 32px; }
+  .schedule-info { padding: 0 6px; }
+}
+
+/* Name field + book button (appear after a time is picked) */
+.cal-form { display: flex; gap: 8px; flex: 0 0 auto; margin: 0 0 0 auto; }
+.cal-book { border: 0; cursor: pointer; font-family: "Inter", sans-serif; white-space: nowrap; }
+.cal-book:disabled { opacity: .45; cursor: default; transform: none; }
+.cal-pick { flex: 1 1 240px; }
+@media (max-width: 600px) {
+  .cal-form { flex-basis: 100%; flex-wrap: wrap; }
+  .cal-book { flex: 1; text-align: center; padding: 11px 20px; }
+}
+
+/* 4-hour notice: its own highlighted line under the steps */
+.schedule-text .how-notice {
+  display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; padding: 9px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--yellow) 32%, var(--card)); color: var(--ink); font-size: .88rem; font-weight: 600; line-height: 1.4;
+}
+.how-notice > span:first-child { font-size: 1rem; line-height: 1.3; }
+html[data-theme="dark"] .schedule-text .how-notice { background: rgba(242, 185, 53, .14); color: #FFE08A; }
+@media (max-width: 860px) {
+  .schedule-text h3 { grid-row: 1; } .schedule-text > p[data-i18n="offer.4d"] { grid-row: 2; } .how-steps { grid-row: 3; }
+  .schedule-text .how-notice { grid-column: 1 / -1; grid-row: 4; margin: 10px 0 2px; }
+  .schedule .mascot { grid-row: 5; } .schedule-text .how-note { grid-row: 5; }
+}
+
+/* Mascot laptop: silver in light mode (space grey in dark, above) */
+.scene rect[width="144"], .mini-mascot rect[width="144"] { stroke: rgba(20, 33, 61, .12); stroke-width: 1.5; }
+
+/* "My objectives" boxes: white with a yellow edge on the left */
+#goals .card { border-left: 6px solid var(--yellow); }
+html[data-theme="dark"] #goals .card { border-left-color: #F2B935; }

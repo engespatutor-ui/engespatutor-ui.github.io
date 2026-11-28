@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=69">
+  <link rel="stylesheet" href="style.css?v=88">
   <script>
     // Pick the theme before the page draws, so there is no white flash
     (function () {
@@ -53,7 +53,7 @@
         <h1 data-i18n="hero.title"></h1>
         <p class="lead" data-i18n="hero.sub"></p>
         <div class="actions">
-          <a class="btn btn-primary book" target="_blank" rel="noopener" data-i18n="cta.book"></a>
+          <a class="btn btn-primary book btn-hand" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a>
           <a class="btn btn-ghost" href="#prices" data-i18n="cta.prices"></a>
         </div>
         <ul class="badges">
@@ -79,7 +79,7 @@
             <circle cx="189" cy="174" r="3.2" fill="#14213D"/>
             <circle cx="211" cy="174" r="3.2" fill="#14213D"/>
             <path d="M190 186 Q200 195 210 186" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <rect x="128" y="246" width="144" height="84" rx="9" fill="#14213D"/>
+            <rect x="128" y="246" width="144" height="84" rx="9" fill="#C3C8CF"/>
             <circle cx="200" cy="288" r="9" fill="#FFD500"/>
           </svg>
         </div>
@@ -106,7 +106,7 @@
           <circle cx="211" cy="174" r="3.2" fill="#14213D"/>
           <path d="M190 186 Q200 195 210 186" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/>
           <!-- laptop (back of the lid) -->
-          <rect x="128" y="246" width="144" height="84" rx="9" fill="#14213D"/>
+          <rect x="128" y="246" width="144" height="84" rx="9" fill="#C3C8CF"/>
           <circle cx="200" cy="288" r="9" fill="#FFD500"/>
         </svg>
       </div>
@@ -153,7 +153,7 @@
           <div class="photo-card-body"><h3 data-i18n="offer.1t"></h3><p data-i18n="offer.1d"></p></div>
         </article>
         <article class="card photo-card">
-          <img src="assets/lesson-group.jpg" alt="" loading="lazy" width="1200" height="900">
+          <img src="assets/lesson-group.jpg?v=3" alt="" loading="lazy" width="1200" height="750">
           <div class="photo-card-body"><h3 data-i18n="offer.2t"></h3><p data-i18n="offer.2d"></p></div>
         </article>
         <article class="card photo-card">
@@ -162,14 +162,26 @@
         </article>
       </div>
 
-      <!-- Flexible schedule: separate strip with the mascot pointing at it -->
-      <div class="flex-strip">
+      <div class="offer-cta"><a class="btn btn-primary book btn-hand" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a></div>
+
+      <!-- Flexible schedule: own panel with the mascot pointing at a mini calendar.
+           Your hours are set in AVAILABILITY in script.js -->
+      <div class="schedule" id="schedule">
+        <div class="schedule-info">
+        <!-- Mascot points at the calendar: to the right on desktop, down on phones/tablets -->
         <svg class="mascot" viewBox="0 0 150 140" aria-hidden="true">
           <path d="M22 140 Q22 92 62 88 Q102 92 102 140Z" fill="#0057B7"/>
           <rect x="55" y="70" width="14" height="20" rx="5" fill="#F0C29B"/>
-          <path d="M92 108 L132 88" stroke="#0057B7" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="136" cy="86" r="9" fill="#F0C29B"/>
-          <path d="M140 82 l9 -3" stroke="#F0C29B" stroke-width="5" stroke-linecap="round"/>
+          <g class="arm-down">
+            <path d="M92 106 L124 124" stroke="#0057B7" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="129" cy="127" r="9" fill="#F0C29B"/>
+            <path d="M133 133 l4 7" stroke="#F0C29B" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="arm-right">
+            <path d="M92 108 L132 88" stroke="#0057B7" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="136" cy="86" r="9" fill="#F0C29B"/>
+            <path d="M140 82 l9 -3" stroke="#F0C29B" stroke-width="5" stroke-linecap="round"/>
+          </g>
           <circle cx="62" cy="50" r="25" fill="#F0C29B"/>
           <path d="M37 48 Q35 20 62 19 Q89 20 87 48 Q81 34 65 35 Q49 34 37 48Z" fill="#14213D"/>
           <path d="M34 52 Q33 12 62 12 Q91 12 90 52" stroke="#14213D" stroke-width="5" fill="none"/>
@@ -179,14 +191,51 @@
           <circle cx="71" cy="53" r="2.6" fill="#14213D"/>
           <path d="M55 62 Q63 69 70 62" stroke="#14213D" stroke-width="2.6" fill="none" stroke-linecap="round"/>
         </svg>
-        <div class="flex-text">
-          <h3>
-            <svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <span data-i18n="offer.4t"></span>
-          </h3>
-          <p data-i18n="offer.4d"></p>
+          <div class="schedule-text">
+            <h3>
+              <svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <span data-i18n="offer.4t"></span>
+            </h3>
+            <p data-i18n="offer.4d"></p>
+            <ol class="how-steps">
+              <li data-i18n="how.1"></li>
+              <li data-i18n="how.2"></li>
+              <li data-i18n="how.3"></li>
+            </ol>
+            <p class="how-notice"><span aria-hidden="true">⏰</span><span data-i18n="how.notice"></span></p>
+            <p class="how-note" data-i18n="how.note"></p>
+          </div>
         </div>
-        <a class="flex-link book" target="_blank" rel="noopener" data-i18n="offer.4cta"></a>
+        <div class="cal-box">
+          <!-- Lesson type: trial (fixed colour) or class (student picks one of 20 colours) -->
+          <div class="cal-modes">
+            <button class="mode-btn" type="button" data-mode="trial"><span class="dot"></span><span data-i18n="cal.trial"></span></button>
+            <div class="mode-class">
+              <button class="mode-btn" type="button" data-mode="class"><span class="dot"></span><span data-i18n="cal.class"></span></button>
+              <button class="color-toggle" type="button" aria-haspopup="true" aria-expanded="false"><span class="chev" aria-hidden="true"></span></button>
+              <div class="color-menu" hidden>
+                <p class="color-title" data-i18n="cal.color"></p>
+                <div class="swatches"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cal-head">
+            <div class="cal-title"><span class="tz-note"></span></div>
+          </div>
+          <p class="cal-soon" hidden><span aria-hidden="true">🗓️</span><span data-i18n="cal.soon"></span></p>
+          <div class="cal-scroll">
+            <div class="cal-grid-wrap">
+              <div class="cal-grid"></div>
+            </div>
+            <span class="cal-more" aria-hidden="true" data-i18n="cal.more"></span>
+          </div>
+          <div class="cal-foot">
+            <p class="cal-pick" aria-live="polite"></p>
+            <form class="cal-form" hidden>
+              <button class="cal-book" type="submit"></button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -217,7 +266,7 @@
         <article class="card price"><h3 data-i18n="prices.p10"></h3><p class="amount" data-price="pack10"></p><p class="per" data-i18n="prices.per"></p></article>
       </div>
       <p class="note" data-i18n="prices.note"></p>
-      <div class="center"><a class="btn btn-primary book" target="_blank" rel="noopener" data-i18n="cta.book"></a></div>
+      <div class="center"><a class="btn btn-primary book btn-hand" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a></div>
     </div>
   </section>
 
@@ -235,7 +284,7 @@
   <section class="final">
     <div class="wrap center">
       <h2 data-i18n="final.title"></h2>
-      <a class="btn btn-dark book" target="_blank" rel="noopener" data-i18n="cta.book"></a>
+      <a class="btn btn-dark book btn-hand" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a>
     </div>
   </section>
 </main>
@@ -256,8 +305,8 @@
   </div>
 </footer>
 
-<a class="btn btn-primary book mobile-cta" target="_blank" rel="noopener" data-i18n="cta.book"></a>
+<a class="btn btn-primary book mobile-cta btn-hand" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a>
 
-<script src="script.js?v=14"></script>
+<script src="script.js?v=27"></script>
 </body>
 </html>
