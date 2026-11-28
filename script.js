@@ -386,10 +386,11 @@ function renderCalendar() {
     calPicked = null;
     calBookUrl = "";
     calPayOpen = false;
-    pick.textContent = anyOpen ? t["cal.pick"] : "";
+    pick.textContent = "";
     form.hidden = true;
     panel.hidden = true;
   }
+  box.querySelector(".cal-foot").style.display = calPicked ? "" : "none";
   renderPaidBanner(box, t, fmtDayName, fmtTime);
 }
 let calBookUrl = "";
