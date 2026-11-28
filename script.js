@@ -2,7 +2,7 @@
 const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 
 // Prices in USD. Replace null with a number, e.g. single: 15
-const PRICES = { single: null, pack5: null, pack10: null };
+const PRICES = { single: 15, pack5: null, pack10: null };
 
 // The calendar's free times come straight from Calendly (your working hours, the 4-hour notice,
 // bookings and Google Calendar blocks), through the connector in the engespatutor-calendly folder.
@@ -10,6 +10,17 @@ const PRICES = { single: null, pack5: null, pack10: null };
 const CALENDAR_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/calendar";
 // Same as Calendly's "minimum notice": times sooner than this are never shown
 const MIN_NOTICE_HOURS = 4;
+
+// ===== Payment for classes: pay first, then confirm the time in Calendly =====
+// Trial lessons stay free. Payment switches on once PAYPAL_ID and PRICES.single are both filled in;
+// until then "Class" books straight in Calendly like before.
+const PAYPAL_ID = "CCPFN6N4H438C";                      // PayPal Merchant ID (PayPal → Account settings → Business information)
+const YAPE = { number: "930 168 969", name: "Arturo Ch" };     // Yape/Plin, shown on the Spanish page only
+const PRICE_PEN = 45;                    // Yape/Plin price of one lesson in soles, e.g. 70
+const WHATSAPP = "51930168969";                       // where students send the Yape/Plin screenshot: digits with country code, e.g. 51987654321
+const SITE_URL = "https://engespatutor-ui.github.io/";
+// Calendly fills its first booking question ("Trial or paid?") with these answers
+const TAG = { trial: "Trial", paypal: "Paid – PayPal", yape: "Paid – Yape/Plin" };
 
 // ===== Light / dark theme =====
 // Starts from the visitor's saved choice, otherwise their device setting. ?theme=dark|light forces one.
@@ -28,6 +39,12 @@ function applyTheme(t) {
 // ===== Text in each language =====
 const T = {
   en: {
+    "cal.pay": "Pay & book →", "how.pay": "Classes are paid before booking: PayPal (or Yape/Plin in Peru). Trial lessons are free.",
+    "pay.title": "1 lesson", "pay.lead": "Pay first, then confirm this time in Calendly.", "pay.paypal": "Pay with PayPal",
+    "pay.yape": "Yape / Plin", "pay.yapeText": "Send {amount} to {number}, then book your time.", "pay.yapeDone": "I've paid, book this time →",
+    "pay.wa": "Send the screenshot on WhatsApp", "pay.waMsg": "Hi Arturo! I paid by Yape/Plin for the lesson on {time}. Here is the screenshot:",
+    "pay.item": "Lesson with Arturo", "paid.title": "Thank you, your payment went through!", "paid.text": "Last step: confirm your time in Calendly.",
+    "paid.btn": "Confirm {time} →", "paid.pick": "Choose your time →", "paid.close": "Close",
     "footer.tg": "DM me on Telegram",
     "about.d1": "Hi, and welcome! I'm Arturo, an English and Spanish teacher based in Lima, Peru. I'm a native Spanish speaker with a TEFL certification, and I've been teaching private students since 2020. I've worked with people from many parts of the world, and I really enjoy getting to know their backgrounds and cultures.", "about.d2": "My lessons focus on speaking from the very first minute. We work in the language you're learning, using questions, answers and everyday situations, so you practise using it instead of only studying rules. I explain things clearly, correct you in a supportive way and give you time to find your words. My background in personal training and music teaching helps me keep every lesson clear, steady and full of energy.", "about.d3": "I teach every level from complete beginner to advanced (A1–C1), and I specialise in adults. Whether you need English or Spanish for work, travel or daily life, we'll build your lessons around your goals. Book a free trial lesson and tell me what you'd like to achieve. I look forward to meeting you!", "fact.since": "Teaching since 2020", "fact.world": "Students from around the world",
     "fact.place": "Based in Lima, Peru", "fact.native": "Native Spanish speaker", "fact.tefl": "TEFL certified", "fact.teach": "Teaches English & Spanish", "fact.online": "Online, levels A1–C1", "fact.bg": "Background in music & personal training",
@@ -68,6 +85,12 @@ const T = {
     "footer.follow": "Follow on Instagram:"
   },
   es: {
+    "cal.pay": "Pagar y reservar →", "how.pay": "Las clases se pagan antes de reservar: PayPal o Yape/Plin. La clase de prueba es gratis.",
+    "pay.title": "1 clase", "pay.lead": "Primero pagas y luego confirmas este horario en Calendly.", "pay.paypal": "Pagar con PayPal",
+    "pay.yape": "Yape / Plin", "pay.yapeText": "Envía {amount} al {number} y luego reserva tu horario.", "pay.yapeDone": "Ya pagué, reservar este horario →",
+    "pay.wa": "Enviar la captura por WhatsApp", "pay.waMsg": "¡Hola Arturo! Pagué por Yape/Plin la clase del {time}. Te envío la captura:",
+    "pay.item": "Clase con Arturo", "paid.title": "¡Gracias, tu pago se realizó!", "paid.text": "Último paso: confirma tu horario en Calendly.",
+    "paid.btn": "Confirmar {time} →", "paid.pick": "Elegir mi horario →", "paid.close": "Cerrar",
     "footer.tg": "Escríbeme por Telegram",
     "about.d1": "¡Hola y bienvenido! Soy Arturo, profesor de inglés y español en Lima, Perú. El español es mi lengua materna, tengo la certificación TEFL y doy clases particulares desde 2020. He trabajado con personas de muchas partes del mundo y disfruto mucho conociendo sus historias y culturas.", "about.d2": "Mis clases se centran en hablar desde el primer minuto. Trabajamos en el idioma que estás aprendiendo, con preguntas, respuestas y situaciones cotidianas, para que lo practiques en lugar de solo estudiar reglas. Explico con claridad, corrijo con apoyo y te doy tiempo para encontrar tus palabras. Mi experiencia en entrenamiento personal y enseñanza de música me ayuda a que cada clase sea clara, constante y llena de energía.", "about.d3": "Enseño todos los niveles, desde principiante hasta avanzado (A1–C1), y me especializo en adultos. Ya sea que necesites inglés o español para el trabajo, los viajes o la vida diaria, construiremos tus clases en torno a tus metas. Reserva una clase de prueba gratis y cuéntame qué te gustaría lograr. ¡Tengo muchas ganas de conocerte!", "fact.since": "Doy clases desde 2020", "fact.world": "Alumnos de todo el mundo",
     "fact.place": "Desde Lima, Perú", "fact.native": "Español como lengua materna", "fact.tefl": "Certificación TEFL", "fact.teach": "Enseño inglés y español", "fact.online": "Online, niveles A1–C1", "fact.bg": "Experiencia en música y entrenamiento personal",
@@ -106,6 +129,12 @@ const T = {
     "footer.follow": "Sígueme en Instagram:"
   },
   uk: {
+    "cal.pay": "Оплатити й записатися →", "how.pay": "Уроки оплачуються перед записом через PayPal. Пробний урок безкоштовний.",
+    "pay.title": "1 урок", "pay.lead": "Спершу оплата, потім підтверди цей час у Calendly.", "pay.paypal": "Оплатити через PayPal",
+    "pay.yape": "Yape / Plin", "pay.yapeText": "Надішли {amount} на {number}, потім запишись.", "pay.yapeDone": "Я оплатив(ла), записатися →",
+    "pay.wa": "Надіслати скриншот у WhatsApp", "pay.waMsg": "Привіт, Артуро! Я оплатив(ла) через Yape/Plin урок {time}. Ось скриншот:",
+    "pay.item": "Урок з Артуро", "paid.title": "Дякую, оплата пройшла!", "paid.text": "Останній крок: підтверди свій час у Calendly.",
+    "paid.btn": "Підтвердити {time} →", "paid.pick": "Обрати час →", "paid.close": "Закрити",
     "footer.tg": "Напиши мені в Telegram",
     "about.d1": "Привіт і ласкаво просимо! Я Артуро, викладач англійської та іспанської з Ліми, Перу. Іспанська — моя рідна мова, у мене є сертифікат TEFL, і з 2020 року я даю приватні уроки. Я працював з людьми з різних куточків світу й дуже люблю дізнаватися про їхнє життя та культуру.", "about.d2": "На моїх уроках ми говоримо з першої хвилини. Ми працюємо мовою, яку ти вивчаєш, через запитання, відповіді та повсякденні ситуації, щоб замість зубріння правил була жива практика. Я пояснюю зрозуміло, виправляю з підтримкою і даю час підібрати слова. Досвід у персональних тренуваннях і викладанні музики допомагає мені робити кожен урок чітким, послідовним і енергійним.", "about.d3": "Я викладаю всі рівні — від початкового до просунутого (A1–C1) — і спеціалізуюся на дорослих. Англійська чи іспанська потрібна тобі для роботи, подорожей або повсякденного життя — ми побудуємо уроки навколо твоїх цілей. Запишись на безкоштовний пробний урок і розкажи, чого хочеш досягти. Чекаю на зустріч!", "fact.since": "Викладаю з 2020 року", "fact.world": "Учні з усього світу",
     "fact.place": "Ліма, Перу", "fact.native": "Рідна мова — іспанська", "fact.tefl": "Сертифікат TEFL", "fact.teach": "Викладаю англійську та іспанську", "fact.online": "Онлайн, рівні A1–C1", "fact.bg": "Досвід у музиці та персональних тренуваннях",
@@ -185,6 +214,7 @@ function setLang(lang) {
   helloIndex = helloOrder.indexOf(lang);
   const ht = document.querySelector(".hello-text");
   if (ht) ht.textContent = HELLOS[lang];
+  document.querySelectorAll(".how-pay").forEach(el => { el.hidden = !payOn(); });
   equalizeGoalCards();
   renderCalendar();
 }
@@ -310,7 +340,7 @@ function renderCalendar() {
       c.className = "cal-cell" + (open ? " open" : taken ? " taken" : "") + (open && ms === calPicked ? " selected" : "");
       c.disabled = !open;
       c.setAttribute("aria-label", fmtFull.format(ms) + ", " + fmtTime.format(ms));
-      if (open) c.addEventListener("click", () => { calPicked = ms; renderCalendar(); });
+      if (open) c.addEventListener("click", () => { calPicked = ms; calPayOpen = false; renderCalendar(); });
       frag.appendChild(c);
     });
   }
@@ -338,23 +368,113 @@ function renderCalendar() {
   // Footer: what's picked, then the name field + book button
   const pick = box.querySelector(".cal-pick"), form = box.querySelector(".cal-form");
   const book = box.querySelector(".cal-book");
-  book.textContent = t["cal.book"];
+  const paying = calMode === "class" && payOn();
+  book.textContent = paying ? t["cal.pay"] : t["cal.book"];
+  const panel = box.querySelector(".pay-panel");
   if (calPicked && isOpen(calPicked)) {
     pick.innerHTML = "";
     const b = document.createElement("b");
     b.textContent = (calMode === "trial" ? t["cal.trial"] : t["cal.class"]) + " · ";
-    pick.append(b, fmtDayName.format(calPicked) + ", " + fmtTime.format(calPicked));
+    const when = fmtDayName.format(calPicked) + ", " + fmtTime.format(calPicked);
+    pick.append(b, when);
     // Calendly's own link for exactly this time (the time is already picked there)
     calBookUrl = modeSlots().get(calPicked) || BOOKING_URL;
-    form.hidden = false;
+    if (calMode === "trial") calBookUrl = tagUrl(calBookUrl, TAG.trial);
+    form.hidden = paying && calPayOpen;
+    if (paying && calPayOpen) renderPayPanel(panel, t, lang, when, calBookUrl); else panel.hidden = true;
   } else {
     calPicked = null;
     calBookUrl = "";
+    calPayOpen = false;
     pick.textContent = anyOpen ? t["cal.pick"] : "";
     form.hidden = true;
+    panel.hidden = true;
   }
+  renderPaidBanner(box, t, fmtDayName, fmtTime);
 }
 let calBookUrl = "";
+let calPayOpen = false;
+
+// ===== Payment helpers =====
+function payOn() { return !!(PAYPAL_ID && PRICES.single); }
+// Prefill Calendly's first booking question
+function tagUrl(url, answer) {
+  try { const u = new URL(url); u.searchParams.set("a1", answer); return u.toString(); } catch (e) { return url; }
+}
+function fill(s, v) { return s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? "")); }
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+// The box under the calendar: PayPal button, plus Yape/Plin on the Spanish page
+function renderPayPanel(panel, t, lang, when, slotUrl) {
+  panel.replaceChildren();
+  const head = el("p", "pay-head");
+  head.append(el("b", null, t["pay.title"] + " · $" + PRICES.single + " USD"));
+  panel.append(head, el("p", "pay-lead", t["pay.lead"]));
+
+  // PayPal: after paying, PayPal sends the student back here (?paid=paypal) to confirm the time
+  const back = SITE_URL + "?lang=" + lang;
+  const f = el("form", "pay-paypal");
+  f.method = "post";
+  f.action = "https://www.paypal.com/cgi-bin/webscr";
+  const fields = {
+    cmd: "_xclick", business: PAYPAL_ID, item_name: t["pay.item"] + " · " + when,
+    amount: String(PRICES.single), currency_code: "USD", no_shipping: "1", charset: "utf-8", rm: "1",
+    return: back + "&paid=paypal&slot=" + calPicked + "#schedule",
+    cancel_return: back + "#schedule"
+  };
+  Object.entries(fields).forEach(([k, v]) => { const i = el("input"); i.type = "hidden"; i.name = k; i.value = v; f.append(i); });
+  const pp = el("button", "pay-btn pay-btn-pp", t["pay.paypal"]);
+  pp.type = "submit";
+  f.append(pp);
+  panel.append(f);
+
+  if (lang === "es" && YAPE.number && PRICE_PEN) {
+    const y = el("div", "pay-yape");
+    y.append(el("p", "pay-yape-title", t["pay.yape"]));
+    y.append(el("p", null, fill(t["pay.yapeText"], { amount: "S/ " + PRICE_PEN, number: YAPE.number + (YAPE.name ? " (" + YAPE.name + ")" : "") })));
+    const done = el("a", "pay-btn pay-btn-yape", t["pay.yapeDone"]);
+    done.href = tagUrl(slotUrl, TAG.yape);
+    done.target = "_blank"; done.rel = "noopener";
+    y.append(done);
+    if (WHATSAPP) {
+      const wa = el("a", "pay-wa", t["pay.wa"]);
+      wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(fill(t["pay.waMsg"], { time: when }));
+      wa.target = "_blank"; wa.rel = "noopener";
+      y.append(wa);
+    }
+    panel.append(y);
+  }
+  panel.hidden = false;
+}
+
+// Back from PayPal: "Thank you" box with the button that opens Calendly on the paid time
+const paidParams = new URLSearchParams(location.search);
+let paidSlot = paidParams.get("paid") === "paypal" ? Number(paidParams.get("slot")) || 0 : 0;
+let paidShown = !!paidSlot;
+function renderPaidBanner(box, t, fmtDayName, fmtTime) {
+  const ban = box.querySelector(".paid-banner");
+  if (!ban) return;
+  if (!paidShown) { ban.hidden = true; return; }
+  ban.replaceChildren();
+  const close = el("button", "paid-close", "×");
+  close.type = "button";
+  close.setAttribute("aria-label", t["paid.close"]);
+  close.addEventListener("click", () => { paidShown = false; ban.hidden = true; });
+  ban.append(close, el("p", "paid-title", "✅ " + t["paid.title"]), el("p", "paid-text", t["paid.text"]));
+  // The paid time if it's still free, otherwise Calendly's normal page to pick another
+  const direct = paidSlot && (freeSlots.class || freeSlots.trial).get(paidSlot);
+  const go = el("a", "pay-btn pay-btn-pp",
+    direct ? fill(t["paid.btn"], { time: fmtDayName.format(paidSlot) + ", " + fmtTime.format(paidSlot) }) : t["paid.pick"]);
+  go.href = tagUrl(direct || BOOKING_URL, TAG.paypal);
+  go.target = "_blank"; go.rel = "noopener";
+  ban.append(go);
+  ban.hidden = false;
+}
 
 // Hide the fade + "more times" hint once the bottom of the scroll window is reached
 function updateCalEnd() {
@@ -386,6 +506,7 @@ function updateCalEnd() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
   box.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
     calMode = b.dataset.mode;
+    calPayOpen = false;
     try { localStorage.setItem("lessonMode", calMode); } catch (e) {}
     renderCalendar();
   }));
@@ -394,7 +515,9 @@ function updateCalEnd() {
   // "Book this time" opens Calendly on the chosen date (name and email are asked there)
   box.querySelector(".cal-form").addEventListener("submit", e => {
     e.preventDefault();
-    if (calBookUrl) window.open(calBookUrl, "_blank", "noopener");
+    if (!calBookUrl) return;
+    if (calMode === "class" && payOn()) { calPayOpen = true; renderCalendar(); return; }
+    window.open(calBookUrl, "_blank", "noopener");
   });
   window.addEventListener("resize", updateCalEnd);
 
@@ -422,7 +545,7 @@ function equalizeGoalCards() {
 window.addEventListener("resize", equalizeGoalCards);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeGoalCards);
 
-document.querySelectorAll(".book").forEach(a => { a.href = BOOKING_URL; });
+document.querySelectorAll(".book").forEach(a => { a.href = tagUrl(BOOKING_URL, TAG.trial); });
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang(pickInitialLang());
 

@@ -211,6 +211,39 @@ section { scroll-margin-top: 68px; }
 }
 .cal-book:hover { transform: translateY(-1px); }
 
+/* Pay first (Class): PayPal, plus Yape/Plin on the Spanish page */
+.pay-panel, .paid-banner {
+  position: relative; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px; font-size: .9rem;
+}
+.pay-panel[hidden], .paid-banner[hidden] { display: none; }
+.pay-panel p, .paid-banner p { margin: 0; }
+.pay-head b { font: 700 1.05rem "Montserrat", sans-serif; color: var(--ink); }
+.pay-lead, .paid-text { color: var(--muted); }
+.pay-paypal { margin: 0; }
+.pay-btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none; text-align: center;
+  font: 600 .92rem "Inter", sans-serif; padding: 10px 20px; border-radius: 999px; transition: transform .15s;
+}
+.pay-btn:hover { transform: translateY(-1px); }
+.pay-btn-pp { background: var(--blue); color: #fff; }
+.pay-btn-yape { background: #742284; color: #fff; align-self: flex-start; }
+.pay-yape { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.pay-yape-title { font-weight: 700; color: var(--ink); }
+.pay-wa { color: var(--blue); font-weight: 600; font-size: .85rem; }
+.paid-banner { background: color-mix(in srgb, var(--yellow) 22%, var(--card)); border-color: var(--yellow); }
+.paid-banner .pay-btn { align-self: flex-start; }
+.paid-title { font-weight: 700; color: var(--ink); padding-right: 28px; }
+.paid-close {
+  position: absolute; top: 6px; right: 8px; width: 30px; height: 30px; border: 0; background: transparent;
+  font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink);
+}
+@media (max-width: 600px) {
+  .pay-panel, .paid-banner { padding: 12px; }
+  .pay-btn { display: block; width: 100%; }
+  .pay-btn-yape, .paid-banner .pay-btn { align-self: stretch; }
+}
+
 @media (max-width: 600px) {
   .offer-cta .btn { display: block; width: 86%; max-width: 320px; margin: 0 auto; padding: 11px 18px; font-size: .92rem; }
   .schedule { padding: 16px 12px 14px; margin-top: 24px; }
@@ -802,8 +835,10 @@ html[data-theme="dark"] .schedule-text .how-notice { background: rgba(242, 185, 
 @media (max-width: 860px) {
   .schedule-text h3 { grid-row: 1; } .schedule-text > p[data-i18n="offer.4d"] { grid-row: 2; } .how-steps { grid-row: 3; }
   .schedule-text .how-notice { grid-column: 1 / -1; grid-row: 4; margin: 10px 0 2px; }
-  .schedule .mascot { grid-row: 5; } .schedule-text .how-note { grid-row: 5; }
+  .schedule-text .how-pay { grid-row: 5; margin-top: 8px; }
+  .schedule .mascot { grid-row: 6; } .schedule-text .how-note { grid-row: 6; }
 }
+.schedule-text .how-pay { margin-top: 8px; }
 
 /* Mascot laptop: silver in light mode (space grey in dark, above) */
 .scene rect[width="144"], .mini-mascot rect[width="144"] { stroke: rgba(20, 33, 61, .12); stroke-width: 1.5; }
