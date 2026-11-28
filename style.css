@@ -187,14 +187,17 @@ section { scroll-margin-top: 68px; }
   height: 20px; border: 0; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; padding: 1.5px 2px; cursor: default;
 }
 .cal-cell.open { cursor: pointer; }
+/* Slot colours: free = soft green, taken = soft red stripes, not offered = light grey */
+.cal-box { --free: #CDEFD6; --busy: #F3B5B0; --off: #F1F2F4; }
+.cal-cell:not(.open):not(.taken)::before { content: ""; display: block; height: 100%; border-radius: 5px; background: var(--off); }
 .cal-cell.open::before {
-  content: ""; display: block; height: 100%; border-radius: 5px; background: color-mix(in srgb, var(--blue) 10%, transparent);
+  content: ""; display: block; height: 100%; border-radius: 5px; background: var(--free);
   transition: background .12s;
 }
 .cal-cell.open:hover::before { background: color-mix(in srgb, var(--slot, var(--blue)) 45%, transparent); }
 .cal-cell.taken::before {
   content: ""; display: block; height: 100%; border-radius: 6px;
-  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--muted) 18%, transparent) 4px 6px);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--busy) 45%, transparent) 0 4px, var(--busy) 4px 7px);
 }
 .cal-cell.selected::before { background: var(--slot); box-shadow: 0 2px 8px color-mix(in srgb, var(--slot) 45%, transparent); }
 /* "Coming soon" banner above the grid (never covers it, so the grid still scrolls) */
@@ -713,7 +716,7 @@ html[data-theme="dark"] .schedule { background: var(--card); }
 html[data-theme="dark"] .cal-box { background: var(--bg); box-shadow: none; --trial: #F2B935; }
 html[data-theme="dark"] .cal-dh, html[data-theme="dark"] .cal-corner { background: var(--bg); }
 html[data-theme="dark"] .cal-dh.today b { color: #7FB0F5; }
-html[data-theme="dark"] .cal-cell.open::before { background: rgba(127, 176, 245, .12); }
+html[data-theme="dark"] .cal-box { --free: rgba(76, 175, 110, .30); --busy: rgba(229, 115, 115, .45); --off: rgba(255, 255, 255, .04); }
 html[data-theme="dark"] .cal-cell.open:hover::before { background: color-mix(in srgb, var(--slot) 45%, transparent); }
 html[data-theme="dark"] .cal-cell.selected::before { background: var(--slot); }
 html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .mode-class:has(.mode-btn.active) .mode-btn, html[data-theme="dark"] .mode-class:has(.mode-btn.active) .color-toggle { background: color-mix(in srgb, var(--slot) 22%, var(--bg)); border-color: #EDF1F8; }
