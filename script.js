@@ -225,7 +225,8 @@ function setLang(lang) {
 const CAL_ZONES = { en: "America/Lima", es: "America/Lima", uk: "Europe/Kyiv" };
 const LOCALES = { en: "en-GB", es: "es-ES", uk: "uk-UA" };
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-const CAL_START = 7 * 60, CAL_END = 22 * 60, CAL_STEP = 30; // minutes
+// Rows are possible START times; the last row is 22:00 (a 60-min lesson then ends at 23:00)
+const CAL_START = 7 * 60, CAL_END = 22 * 60 + 30, CAL_STEP = 30; // minutes
 const TRIAL_COLOR = "#FFD500";
 const CLASS_COLORS = [
   ["#E63946", "Red"], ["#F4845F", "Coral"], ["#F79D3B", "Orange"], ["#E9B949", "Gold"], ["#A7C957", "Olive"],
