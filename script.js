@@ -8,6 +8,8 @@ const PRICES = { single: 15, pack5: null, pack10: null };
 // bookings and Google Calendar blocks), through the connector in the engespatutor-calendly folder.
 // To change your hours, change them in Calendly.
 const CALENDAR_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/calendar";
+const VISIT_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/visit";
+let VISITS = null;
 // Same as Calendly's "minimum notice": times sooner than this are never shown
 const MIN_NOTICE_HOURS = 4;
 
@@ -46,6 +48,7 @@ const T = {
     "pay.item": "Lesson with Arturo", "paid.title": "Thank you, your payment went through!", "paid.text": "Last step: confirm your time in Calendly.",
     "paid.btn": "Confirm {time} →", "paid.pick": "Choose your time →", "paid.close": "Close",
     "footer.tg": "DM me on Telegram",
+    "footer.visits": "Visits: {n}",
     "about.d1": "Hi, and welcome! I'm Arturo, an English and Spanish teacher based in Lima, Peru. I'm a native Spanish speaker with a TEFL certification, and I've been teaching private students since 2020. I've worked with people from many parts of the world, and I really enjoy getting to know their backgrounds and cultures.", "about.d2": "My lessons focus on speaking from the very first minute. We work in the language you're learning, using questions, answers and everyday situations, so you practise using it instead of only studying rules. I explain things clearly, correct you in a supportive way and give you time to find your words. My background in personal training and music teaching helps me keep every lesson clear, steady and full of energy.", "about.d3": "I teach every level from complete beginner to advanced (A1–C1), and I specialise in adults. Whether you need English or Spanish for work, travel or daily life, we'll build your lessons around your goals. Book a free trial lesson and tell me what you'd like to achieve. I look forward to meeting you!", "fact.since": "Teaching since 2020", "fact.world": "Students from around the world",
     "fact.place": "Based in Lima, Peru", "fact.native": "Native Spanish speaker", "fact.tefl": "TEFL certified", "fact.teach": "Teaches English & Spanish", "fact.online": "Online, levels A1–C1", "fact.bg": "Background in music & personal training",
     "nav.about": "About", "nav.lessons": "Lessons", "nav.prices": "Prices",
@@ -92,6 +95,7 @@ const T = {
     "pay.item": "Clase con Arturo", "paid.title": "¡Gracias, tu pago se realizó!", "paid.text": "Último paso: confirma tu horario en Calendly.",
     "paid.btn": "Confirmar {time} →", "paid.pick": "Elegir mi horario →", "paid.close": "Cerrar",
     "footer.tg": "Escríbeme por Telegram",
+    "footer.visits": "Visitas: {n}",
     "about.d1": "¡Hola y bienvenido! Soy Arturo, profesor de inglés y español en Lima, Perú. El español es mi lengua materna, tengo la certificación TEFL y doy clases particulares desde 2020. He trabajado con personas de muchas partes del mundo y disfruto mucho conociendo sus historias y culturas.", "about.d2": "Mis clases se centran en hablar desde el primer minuto. Trabajamos en el idioma que estás aprendiendo, con preguntas, respuestas y situaciones cotidianas, para que lo practiques en lugar de solo estudiar reglas. Explico con claridad, corrijo con apoyo y te doy tiempo para encontrar tus palabras. Mi experiencia en entrenamiento personal y enseñanza de música me ayuda a que cada clase sea clara, constante y llena de energía.", "about.d3": "Enseño todos los niveles, desde principiante hasta avanzado (A1–C1), y me especializo en adultos. Ya sea que necesites inglés o español para el trabajo, los viajes o la vida diaria, construiremos tus clases en torno a tus metas. Reserva una clase de prueba gratis y cuéntame qué te gustaría lograr. ¡Tengo muchas ganas de conocerte!", "fact.since": "Doy clases desde 2020", "fact.world": "Alumnos de todo el mundo",
     "fact.place": "Desde Lima, Perú", "fact.native": "Español como lengua materna", "fact.tefl": "Certificación TEFL", "fact.teach": "Enseño inglés y español", "fact.online": "Online, niveles A1–C1", "fact.bg": "Experiencia en música y entrenamiento personal",
     "nav.about": "Sobre mí", "nav.lessons": "Clases", "nav.prices": "Precios",
@@ -136,6 +140,7 @@ const T = {
     "pay.item": "Урок з Артуро", "paid.title": "Дякую, оплата пройшла!", "paid.text": "Останній крок: підтверди свій час у Calendly.",
     "paid.btn": "Підтвердити {time} →", "paid.pick": "Обрати час →", "paid.close": "Закрити",
     "footer.tg": "Напиши мені в Telegram",
+    "footer.visits": "Відвідувань: {n}",
     "about.d1": "Привіт і ласкаво просимо! Я Артуро, викладач англійської та іспанської з Ліми, Перу. Іспанська — моя рідна мова, у мене є сертифікат TEFL, і з 2020 року я даю приватні уроки. Я працював з людьми з різних куточків світу й дуже люблю дізнаватися про їхнє життя та культуру.", "about.d2": "На моїх уроках ми говоримо з першої хвилини. Ми працюємо мовою, яку ти вивчаєш, через запитання, відповіді та повсякденні ситуації, щоб замість зубріння правил була жива практика. Я пояснюю зрозуміло, виправляю з підтримкою і даю час підібрати слова. Досвід у персональних тренуваннях і викладанні музики допомагає мені робити кожен урок чітким, послідовним і енергійним.", "about.d3": "Я викладаю всі рівні — від початкового до просунутого (A1–C1) — і спеціалізуюся на дорослих. Англійська чи іспанська потрібна тобі для роботи, подорожей або повсякденного життя — ми побудуємо уроки навколо твоїх цілей. Запишись на безкоштовний пробний урок і розкажи, чого хочеш досягти. Чекаю на зустріч!", "fact.since": "Викладаю з 2020 року", "fact.world": "Учні з усього світу",
     "fact.place": "Ліма, Перу", "fact.native": "Рідна мова — іспанська", "fact.tefl": "Сертифікат TEFL", "fact.teach": "Викладаю англійську та іспанську", "fact.online": "Онлайн, рівні A1–C1", "fact.bg": "Досвід у музиці та персональних тренуваннях",
     "nav.about": "Про мене", "nav.lessons": "Уроки", "nav.prices": "Ціни",
@@ -200,6 +205,7 @@ function setLang(lang) {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.title = TITLES[lang];
+  renderVisits(lang);
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n] ?? ""; });
   document.querySelectorAll("[data-hide-in]").forEach(el => { el.hidden = el.dataset.hideIn === lang; });
   document.querySelectorAll("[data-only-in]").forEach(el => { el.hidden = el.dataset.onlyIn !== lang; });
@@ -549,6 +555,28 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeGo
 document.querySelectorAll(".book").forEach(a => { a.href = tagUrl(BOOKING_URL, TAG.trial); });
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang(pickInitialLang());
+
+// Visit counter: count once per browser session (not on every reload), then show the total
+function renderVisits(lang) {
+  const e = document.querySelector(".visits");
+  if (!e || VISITS == null) return;
+  e.textContent = T[lang]["footer.visits"].replace("{n}", VISITS.toLocaleString(lang === "uk" ? "uk-UA" : lang));
+  e.hidden = false;
+}
+(function countVisit() {
+  let seen = false;
+  try { seen = sessionStorage.getItem("counted") === "1"; } catch (e) {}
+  const local = location.hostname === "localhost";
+  fetch(VISIT_URL, { method: seen || local ? "GET" : "POST" })
+    .then(r => r.json())
+    .then(d => {
+      if (typeof d.visits !== "number") return;
+      VISITS = d.visits;
+      try { sessionStorage.setItem("counted", "1"); } catch (e) {}
+      renderVisits(document.documentElement.lang);
+    })
+    .catch(() => {});
+})();
 
 applyTheme(currentTheme());
 document.querySelector(".theme-toggle")?.addEventListener("click", () => {

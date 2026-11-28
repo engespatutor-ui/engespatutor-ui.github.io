@@ -850,3 +850,6 @@ html[data-theme="dark"] .schedule-text .how-notice { background: rgba(242, 185, 
 /* "My objectives" boxes: white with a yellow edge on the left */
 #goals .card { border-left: 6px solid var(--yellow); }
 html[data-theme="dark"] #goals .card { border-left-color: #F2B935; }
+
+/* Visit counter in the footer */
+.footer .visits { margin: 0; font-size: .85rem; color: #8F98AB; }
