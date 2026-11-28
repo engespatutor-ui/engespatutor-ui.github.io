@@ -4,20 +4,12 @@ const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 // Prices in USD. Replace null with a number, e.g. single: 15
 const PRICES = { single: null, pack5: null, pack10: null };
 
-// Calendly pages for each lesson type (both the same page for now)
-const TRIAL_BOOKING_URL = BOOKING_URL;
-const CLASS_BOOKING_URL = BOOKING_URL;
-
-// Your free half-hour slots each week, in LIMA time, between 07:00 and 21:30.
-// Example: mon: ["09:00", "09:30", "18:30"]. Leave a day empty [] if you're not available.
-// The calendar shows them in Peru time (EN, ES) and Ukraine time (UA).
-const AVAILABILITY = { mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] };
-// Times already booked (they show as taken on every language), e.g. "2026-12-01T14:00:00-05:00"
-const BOOKED = [];
-// Calendly connector address (see the engespatutor-calendly folder). Leave "" until it's set up.
-// Same as Calendly's "minimum notice": times sooner than this aren't shown
+// The calendar's free times come straight from Calendly (your working hours, the 4-hour notice,
+// bookings and Google Calendar blocks), through the connector in the engespatutor-calendly folder.
+// To change your hours, change them in Calendly.
+const CALENDAR_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/calendar";
+// Same as Calendly's "minimum notice": times sooner than this are never shown
 const MIN_NOTICE_HOURS = 4;
-const BUSY_URL = "https://engespatutor-calendly.engespatutorteam.workers.dev/busy";
 
 // ===== Light / dark theme =====
 // Starts from the visitor's saved choice, otherwise their device setting. ?theme=dark|light forces one.
@@ -59,7 +51,7 @@ const T = {
     "offer.3t": "Business English", "offer.3d": "Meetings, emails and presentations for your work.",
     "offer.4t": "Flexible schedule", "offer.4d": "Book lesson times that fit your routine.", "offer.4cta": "See available times →",
     "cal.tz": "Peru time (Lima)", "cal.soon": "Available times coming soon. Book a free trial lesson and we'll find a time that works for you.",
-    "cal.more": "↓ More times until 22:00",
+    "cal.more": "↓ More times until 22:00", "cal.loading": "Loading available times…",
     "how.1": "Choose Trial lesson, or Class if you already study with me. Pick your colour with the arrow next to Class.",
     "how.2": "Tap a free time in the calendar.", "how.3": "Press \u201cBook this time\u201d, then add your name and email on the next page. You'll get the lesson link by email.",
     "how.notice": "Please book at least 4 hours ahead.", "how.note": "Striped times are already taken.", "cal.trial": "Trial lesson", "cal.class": "Class", "cal.color": "Choose your colour", "cal.pick": "Pick a free time in the calendar.", "cal.book": "Book this time →",
@@ -99,7 +91,7 @@ const T = {
     "offer.3t": "Inglés para negocios", "offer.3d": "Reuniones, correos y presentaciones para tu trabajo.",
     "offer.4t": "Horario flexible", "offer.4d": "Reserva en los horarios que mejor te vengan.", "offer.4cta": "Ver horarios disponibles →",
     "cal.tz": "Hora de Perú (Lima)", "cal.soon": "Horarios disponibles muy pronto. Reserva una clase de prueba gratis y buscamos un horario que te venga bien.",
-    "cal.more": "↓ Más horarios hasta las 22:00",
+    "cal.more": "↓ Más horarios hasta las 22:00", "cal.loading": "Cargando horarios disponibles…",
     "how.1": "Elige Clase de prueba, o Clase si ya estudias conmigo. Escoge tu color con la flecha junto a Clase.",
     "how.2": "Toca un horario libre en el calendario.", "how.3": "Pulsa \u201cReservar este horario\u201d y en la siguiente página añade tu nombre y email. Recibirás el enlace de la clase por email.",
     "how.notice": "Reserva con al menos 4 horas de antelación.", "how.note": "Los horarios rayados ya están ocupados.", "cal.trial": "Clase de prueba", "cal.class": "Clase", "cal.color": "Elige tu color", "cal.pick": "Elige un horario libre en el calendario.", "cal.book": "Reservar este horario →",
@@ -137,7 +129,7 @@ const T = {
     "offer.3t": "Бізнес-англійська", "offer.3d": "Зустрічі, листи й презентації для роботи.",
     "offer.4t": "Гнучкий розклад", "offer.4d": "Обирай час уроків, який підходить саме тобі.", "offer.4cta": "Переглянути вільний час →",
     "cal.tz": "Час за Києвом (Україна)", "cal.soon": "Вільний час з'явиться зовсім скоро. Запишись на безкоштовний пробний урок, і ми знайдемо зручний час.",
-    "cal.more": "↓ Більше часу до 22:00",
+    "cal.more": "↓ Більше часу до 22:00", "cal.loading": "Завантажуємо вільний час…",
     "how.1": "Обери Пробний урок або Урок, якщо ти вже навчаєшся зі мною. Свій колір обирай стрілкою поруч з «Урок».",
     "how.2": "Натисни на вільний час у календарі.", "how.3": "Натисни «Записатися на цей час» і на наступній сторінці додай ім'я та email. Посилання на урок прийде на пошту.",
     "how.notice": "Записуйся щонайменше за 4 години до уроку.", "how.note": "Заштриховані години вже зайняті.", "cal.trial": "Пробний урок", "cal.class": "Урок", "cal.color": "Обери свій колір", "cal.pick": "Обери вільний час у календарі.", "cal.book": "Записатися на цей час →",
@@ -198,8 +190,8 @@ function setLang(lang) {
 }
 
 // ===== Week calendar (7:00–22:00, half-hour rows) =====
-// EN + ES show Peru time, UA shows Ukraine time. Every page reads the same AVAILABILITY and BOOKED
-// lists, so a time taken in one language is taken in all of them.
+// EN + ES show Peru time, UA shows Ukraine time. Every page reads the same data from Calendly,
+// so a time taken in one language is taken in all of them.
 const CAL_ZONES = { en: "America/Lima", es: "America/Lima", uk: "Europe/Kyiv" };
 const LOCALES = { en: "en-GB", es: "es-ES", uk: "uk-UA" };
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -212,8 +204,12 @@ const CLASS_COLORS = [
   ["#FF99C8", "Rose"], ["#9C6644", "Brown"], ["#264653", "Slate"], ["#6C757D", "Grey"], ["#14213D", "Navy"]
 ];
 
-// Busy periods as [start, end] in ms: your BOOKED list, plus Calendly bookings once the connector answers
-let busyRanges = BOOKED.map(b => { const s = Date.parse(b); return [s, s + CAL_STEP * 60000]; });
+// From Calendly (filled once the connector answers):
+//   freeSlots.trial / .class: Map of start time (ms) -> direct Calendly link for that time
+//   busyRanges: [start, end] in ms, shown as "taken"
+let freeSlots = { trial: new Map(), class: null };
+let busyRanges = [];
+let calStatus = "loading"; // "loading", "ready" or "error"
 let calScrollKey = ""; // phone: jump to the first free time once per week/language shown
 let calMode = "trial";
 let calColor = CLASS_COLORS[10][0];
@@ -241,14 +237,14 @@ function zoneToMs(y, m, d, minutes, zone) {
   }
   return ms;
 }
-// "open" (free to book), "taken" (one of your hours, already booked) or "" (not one of your hours)
+// Free times for the lesson type chosen (Class falls back to the trial times if there's no class event)
+function modeSlots() { return (calMode === "class" && freeSlots.class) || freeSlots.trial; }
+// "open" (free to book in Calendly), "taken" (busy) or "" (not offered)
 function slotState(ms) {
   if (ms <= Date.now() + MIN_NOTICE_HOURS * 3600000) return "";
-  const p = zoneParts(ms, "America/Lima"); // AVAILABILITY is written in Lima time
-  const hhmm = String(p.h).padStart(2, "0") + ":" + String(p.min).padStart(2, "0");
-  if (!(AVAILABILITY[p.wd] || []).includes(hhmm)) return "";
+  if (modeSlots().has(ms)) return "open";
   const end = ms + CAL_STEP * 60000;
-  return busyRanges.some(([s, e]) => ms < e && end > s) ? "taken" : "open";
+  return busyRanges.some(([s, e]) => ms < e && end > s) ? "taken" : "";
 }
 function isOpen(ms) { return slotState(ms) === "open"; }
 function textOn(hex) {
@@ -275,7 +271,9 @@ function renderCalendar() {
   const now = zoneParts(Date.now(), zone);
   const todayIdx = DAY_KEYS.indexOf(now.wd);
   const days = [1, 2, 3, 4, 5, 6].map(wd => {
-    const ahead = (wd - todayIdx + 7) % 7;
+    let ahead = (wd - todayIdx + 7) % 7;
+    // Today is over (nothing left to book before 22:00 with the notice) -> show next week's day
+    if (ahead === 0 && now.h * 60 + now.min + MIN_NOTICE_HOURS * 60 >= CAL_END) ahead = 7;
     const u = new Date(Date.UTC(now.y, now.m - 1, now.d + ahead));
     return { y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate(), date: u, today: ahead === 0 };
   });
@@ -317,7 +315,9 @@ function renderCalendar() {
     });
   }
   grid.replaceChildren(frag);
-  box.querySelector(".cal-soon").hidden = anyOpen;
+  const soon = box.querySelector(".cal-soon");
+  soon.hidden = anyOpen;
+  soon.lastElementChild.textContent = calStatus === "loading" ? t["cal.loading"] : t["cal.soon"];
 
   // Phones: open the scroll window at the first free time (else at the top)
   const wrap = box.querySelector(".cal-grid-wrap");
@@ -344,8 +344,8 @@ function renderCalendar() {
     const b = document.createElement("b");
     b.textContent = (calMode === "trial" ? t["cal.trial"] : t["cal.class"]) + " · ";
     pick.append(b, fmtDayName.format(calPicked) + ", " + fmtTime.format(calPicked));
-    const p = zoneParts(calPicked, zone), ds = p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
-    calBookUrl = (calMode === "trial" ? TRIAL_BOOKING_URL : CLASS_BOOKING_URL) + "?month=" + ds.slice(0, 7) + "&date=" + ds;
+    // Calendly's own link for exactly this time (the time is already picked there)
+    calBookUrl = modeSlots().get(calPicked) || BOOKING_URL;
     form.hidden = false;
   } else {
     calPicked = null;
@@ -398,15 +398,17 @@ function updateCalEnd() {
   });
   window.addEventListener("resize", updateCalEnd);
 
-  // Calendly bookings (through the connector) mark those times as taken on every language page
-  if (BUSY_URL) {
-    fetch(BUSY_URL).then(r => (r.ok ? r.json() : null)).then(d => {
-      if (!d || !Array.isArray(d.busy)) return;
-      const extra = d.busy.map(b => [Date.parse(b.start), Date.parse(b.end)]).filter(([a, b]) => a < b);
-      busyRanges = busyRanges.concat(extra);
-      renderCalendar();
-    }).catch(() => {});
-  }
+  // Load free times and busy times from Calendly (through the connector)
+  const toMap = ev => ev && Array.isArray(ev.slots)
+    ? new Map(ev.slots.map(s => [Date.parse(s.start), s.url]).filter(([ms]) => !isNaN(ms)))
+    : null;
+  fetch(CALENDAR_URL).then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
+    freeSlots = { trial: toMap(d.trial) || new Map(), class: toMap(d.class) };
+    busyRanges = (d.busy || []).map(b => [Date.parse(b.start), Date.parse(b.end)]).filter(([a, b]) => a < b);
+    calStatus = "ready";
+    calScrollKey = "";
+    renderCalendar();
+  }).catch(() => { calStatus = "error"; renderCalendar(); });
 })();
 
 // Phones: make the three objective cards the same height as the tallest one
