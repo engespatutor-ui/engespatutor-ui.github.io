@@ -231,6 +231,7 @@ section { scroll-margin-top: 68px; }
 .pay-yape { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .pay-yape-title { font-weight: 700; color: var(--ink); }
 .pay-wa { color: var(--blue); font-weight: 600; font-size: .85rem; }
+html[data-theme="dark"] .pay-wa { color: #8FB8FF; }
 .paid-banner { background: color-mix(in srgb, var(--yellow) 22%, var(--card)); border-color: var(--yellow); }
 .paid-banner .pay-btn { align-self: flex-start; }
 .paid-title { font-weight: 700; color: var(--ink); padding-right: 28px; }
