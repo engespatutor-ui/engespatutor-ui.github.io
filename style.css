@@ -801,7 +801,7 @@ html[data-theme="dark"] .how-steps li::before { background: #F2B935; color: #132
   .schedule { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; padding: 28px 28px 28px 30px; }
   .schedule-info { flex-direction: column; align-items: stretch; gap: 0; }
   .schedule-text { padding-bottom: 12px; }
-  .schedule .mascot { order: 2; margin: 28px 0 0 auto; width: 118px; }
+  .schedule .mascot { order: 2; margin: auto 0 0 auto; padding-top: 28px; width: 118px; }
   .mascot .arm-down { display: none; }
 }
 /* Phones/tablets: title, steps, then mascot (pointing down) sitting on the calendar */
