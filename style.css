@@ -854,6 +854,6 @@ html[data-theme="dark"] #goals .card { border-left-color: #F2B935; }
 /* Visit counter in the footer */
 .footer .visits { margin: 0; font-size: .85rem; color: #8F98AB; }
 
-/* Dark mode: coral headphones so they stand out from the dark background */
-html[data-theme="dark"] svg .hp-band[stroke] { stroke: #E8604C; }
-html[data-theme="dark"] svg .hp-cup[fill] { fill: #E8604C; }
+/* Dark mode: brand-yellow headphones so they stand out from the dark background */
+html[data-theme="dark"] svg .hp-band[stroke] { stroke: #FFD500; }
+html[data-theme="dark"] svg .hp-cup[fill] { fill: #FFD500; }
