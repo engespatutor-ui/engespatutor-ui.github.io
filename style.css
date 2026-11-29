@@ -1013,3 +1013,6 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 .final .btn.btn-hand { padding: 22px 34px; font-size: 1.75rem; }
 /* Logo brush stroke (yellow in light mode, blue in dark mode) centred on the word */
 .swoosh { top: 1px; }
+
+/* Lessons intro ("direct method") runs the full width of the section */
+.method { max-width: none; }
