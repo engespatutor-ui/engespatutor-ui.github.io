@@ -1028,3 +1028,8 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
   .schedule-text .how-notice { margin: 16px 0 2px; }
   .schedule-text .how-pay { margin-top: 12px; }
 }
+
+/* "Book your lesson!" 1 point (8px) lower; the steps 2 points (16px) lower */
+.schedule-text h3 { margin-top: 8px; }
+.how-steps { margin-top: 24px; }
+@media (max-width: 860px) { .schedule-text .how-steps { margin-top: 8px; } }
