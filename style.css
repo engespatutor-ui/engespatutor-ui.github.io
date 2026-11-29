@@ -1016,3 +1016,5 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 
 /* Lessons intro ("direct method") runs the full width of the section */
 .method { max-width: none; }
+/* Phones: no subtitle under "Book your lesson!", so close the empty row it left */
+@media (max-width: 860px) { .schedule-text h3 { margin-bottom: 0; } .schedule-text .how-steps { margin-top: 0; } }
