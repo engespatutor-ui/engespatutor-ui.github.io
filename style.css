@@ -1011,3 +1011,5 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 /* Final "Try a free lesson" button: 2 points (16px) lower and 2 points bigger */
 .final h2 { margin-bottom: 40px; }
 .final .btn.btn-hand { padding: 22px 34px; font-size: 1.75rem; }
+/* Dark mode: blue logo brush stroke centred on the word */
+html[data-theme="dark"] .swoosh { top: 1px; }
