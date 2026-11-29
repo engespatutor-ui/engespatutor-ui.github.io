@@ -995,3 +995,6 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 /* Lesson cards + "Book a free trial" and the schedule panel are separate blocks: more space between them */
 .schedule { margin-top: 80px; }
 @media (max-width: 600px) { .schedule { margin-top: 56px; } }
+/* "Bring a friend" intro text 1.5 points (12px) higher, more room above the plan boxes */
+.group-offer .group-lead { margin-top: 12px; margin-bottom: 30px; }
+@media (max-width: 600px) { .group-offer .group-lead { margin-top: 10px; margin-bottom: 26px; } }
