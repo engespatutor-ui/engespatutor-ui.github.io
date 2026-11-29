@@ -10,6 +10,12 @@ const PACKS = [
   { n: 12, usd: 160, pen: 450, tag: "best" }
 ];
 const PRICES = { single: PACKS[0].usd };
+// "Bring a friend" small groups (2–4 people): monthly price per person, for 2 or 3 lessons a week
+const GROUP_PLANS = [
+  { perWeek: 2, usd: 80,  pen: 225 },
+  { perWeek: 3, usd: 120, pen: 335 }
+];
+const TELEGRAM = "engespatutorua";   // group requests on the Ukrainian page go here
 
 // The calendar's free times come straight from Calendly (your working hours, the 4-hour notice,
 // bookings and Google Calendar blocks), through the connector in the engespatutor-calendly folder.
@@ -92,6 +98,10 @@ const T = {
     "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
     "prices.note": "Prices in USD. Your bank or PayPal converts the amount to your currency at checkout. After paying, book each lesson in the calendar.",
     "prices.item": "{n}-lesson package with Arturo", "prices.waMsg": "",
+    "group.title": "Bring a friend", "group.lead": "Learn together in a small group of 2–4 people. It's more fun, you keep each other motivated, and each of you pays less.",
+    "group.badge": "About 25% less than private lessons", "group.plan": "{n} lessons a week", "group.month": "/month per person", "group.each": "{price} a lesson",
+    "group.fast": "Faster progress", "group.btn": "Ask about a group on WhatsApp", "group.msg": "Hi Arturo! I'd like group lessons with a friend (Bring a friend).",
+    "group.note": "Same level, a fixed time each week, paid monthly.",
     "pay.havePack": "I have a package: book this time →", "paid.packText": "Your {n}-lesson package is ready. Now book your first lesson.", "paid.packBtn": "Book my first lesson →",
     "reviews.title": "What students say",
     "final.title": "Not sure if it's for you? Try a free lesson!",
@@ -140,6 +150,10 @@ const T = {
     "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
     "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp. Con PayPal pagas en USD. Después de pagar, reserva cada clase en el calendario.",
     "prices.item": "Paquete de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
+    "group.title": "Trae a un amigo", "group.lead": "Aprendan juntos en un grupo pequeño de 2 a 4 personas. Es más divertido, se motivan entre ustedes y cada uno paga menos.",
+    "group.badge": "Más de 25% menos que las clases privadas", "group.plan": "{n} clases por semana", "group.month": "/mes por persona", "group.each": "{price} por clase",
+    "group.fast": "Avanzas más rápido", "group.btn": "Pregunta por un grupo en WhatsApp", "group.msg": "¡Hola Arturo! Quiero clases en grupo con un amigo (Trae a un amigo).",
+    "group.note": "Mismo nivel, un horario fijo cada semana, pago mensual. Con PayPal: {usd2} o {usd3} al mes.",
     "pay.havePack": "Tengo un paquete: reservar este horario →", "paid.packText": "Tu paquete de {n} clases está listo. Ahora reserva tu primera clase.", "paid.packBtn": "Reservar mi primera clase →",
     "reviews.title": "Lo que dicen mis alumnos",
     "final.title": "¿No sabes si es para ti? ¡Prueba una clase gratis!",
@@ -190,6 +204,10 @@ const T = {
     "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
     "prices.note": "Ціни в USD. Банк або PayPal конвертує суму у твою валюту під час оплати. Після оплати записуйся на кожен урок у календарі.",
     "prices.item": "Пакет із {n} уроків з Артуро", "prices.waMsg": "",
+    "group.title": "Приводь друга", "group.lead": "Навчайтеся разом у маленькій групі з 2–4 людей. Так веселіше, ви мотивуєте одне одного, і кожен платить менше.",
+    "group.badge": "Приблизно на 25% дешевше за індивідуальні уроки", "group.plan": "{n} уроки на тиждень", "group.month": "/місяць з людини", "group.each": "{price} за урок",
+    "group.fast": "Швидший прогрес", "group.btn": "Запитати про групу в Telegram", "group.msg": "",
+    "group.note": "Однаковий рівень, фіксований час щотижня, оплата щомісяця.",
     "pay.havePack": "У мене є пакет: записатися на цей час →", "paid.packText": "Твій пакет із {n} уроків готовий. Тепер запишись на перший урок.", "paid.packBtn": "Записатися на перший урок →",
     "reviews.title": "Відгуки учнів",
     "final.title": "Сумніваєшся, чи це для тебе? Спробуй безкоштовний урок!",
@@ -490,8 +508,39 @@ function renderPrices(t, lang) {
     card.append(acts);
     box.append(card);
   });
+  renderGroups(t, lang, cur);
   const note = document.querySelector("#prices .note");
   if (note) note.textContent = fill(t["prices.note"], { number: YAPE.number + (YAPE.name ? " (" + YAPE.name + ")" : "") });
+}
+
+// ===== "Bring a friend": small-group monthly plans, booked by message =====
+function renderGroups(t, lang, cur) {
+  const box = document.querySelector(".group-offer");
+  if (!box) return;
+  box.replaceChildren();
+  const head = el("div", "group-head");
+  head.append(el("h3", null, "👋 " + t["group.title"]), el("span", "group-badge", t["group.badge"]));
+  box.append(head, el("p", "group-lead", t["group.lead"]));
+  const plans = el("div", "group-plans");
+  GROUP_PLANS.forEach((g, i) => {
+    const lessons = g.perWeek * 4;
+    const card = el("div", "group-plan");
+    card.append(el("p", "group-plan-name", fill(t["group.plan"], { n: g.perWeek })));
+    const price = el("p", "group-price");
+    price.append(document.createTextNode(money(g[cur], cur)), el("span", null, " " + t["group.month"]));
+    card.append(price);
+    const sub = fill(t["group.each"], { price: cur === "pen" ? "≈ " + money(Math.round(g.pen / lessons), "pen") : money(g.usd / lessons, "usd") }) + (i === GROUP_PLANS.length - 1 ? " · " + t["group.fast"] : "");
+    card.append(el("p", "group-each", sub));
+    plans.append(card);
+  });
+  box.append(plans);
+  const foot = el("div", "group-foot");
+  const btn = el("a", "pay-btn pay-btn-pp", t["group.btn"]);
+  btn.href = lang === "uk" ? "https://t.me/" + TELEGRAM : "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t["group.msg"]);
+  btn.target = "_blank"; btn.rel = "noopener";
+  foot.append(btn, el("p", "group-note", fill(t["group.note"], {
+    usd2: money(GROUP_PLANS[0].usd, "usd"), usd3: money(GROUP_PLANS[1].usd, "usd") })));
+  box.append(foot);
 }
 
 function renderPayPanel(panel, t, lang, when, slotUrl) {

@@ -897,3 +897,25 @@ html[data-theme="dark"] .price.best { border-color: #F2B935; }
 }
 html[data-theme="dark"] .price-save.none { background: transparent; }
 .price-actions .pay-btn { padding: 10px 12px; }
+
+/* ===== Bring a friend (small groups) ===== */
+.group-offer { margin: 0 auto 30px; max-width: 900px; padding: 28px 30px; border: 2px dashed color-mix(in srgb, var(--blue) 45%, transparent); }
+.group-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.group-head h3 { margin: 0; font-size: 1.4rem; }
+.group-badge { background: #DDF3E4; color: #1B6B3A; font-weight: 700; font-size: .82rem; padding: 4px 12px; border-radius: 999px; }
+.group-lead { margin: 10px 0 18px; color: var(--muted); }
+.group-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.group-plan { background: color-mix(in srgb, var(--blue) 6%, var(--card)); border-radius: 14px; padding: 16px 18px; }
+.group-plan-name { margin: 0; font-weight: 700; color: var(--ink); }
+.group-price { margin: 6px 0 0; font: 700 1.8rem "Montserrat", sans-serif; color: var(--ink); }
+.group-price span { font: 500 .85rem "Inter", sans-serif; color: var(--muted); }
+.group-each { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+.group-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+.group-note { margin: 0; font-size: .85rem; color: var(--muted); flex: 1; min-width: 200px; }
+html[data-theme="dark"] .group-badge { background: rgba(76, 175, 110, .22); color: #9BE3B4; }
+html[data-theme="dark"] .group-offer { border-color: rgba(127, 168, 224, .45); }
+@media (max-width: 600px) {
+  .group-offer { padding: 20px 18px; }
+  .group-plans { grid-template-columns: 1fr; gap: 10px; }
+  .group-foot .pay-btn { width: 100%; }
+}
