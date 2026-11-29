@@ -1040,3 +1040,6 @@ html:not([data-theme="dark"]) .schedule-text .how-notice { background: #FFF1A8; 
 html:not([data-theme="dark"]) .schedule .cal-box { border-color: #D5E3F5; }
 /* Prices intro runs the full width (one line on desktop) */
 .sub { max-width: none; }
+/* Spanish page: Yape note exactly halfway between the price cards and the Bring a friend box */
+#prices .note:not([hidden]) { margin-top: 28px; }
+#prices .note:not([hidden]) + .group-offer { margin-top: 28px; }
