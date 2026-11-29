@@ -97,7 +97,7 @@ const T = {
     "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.popular": "Most popular", "prices.best": "Best value",
     "prices.per": "per lesson", "prices.total": "{total} total", "prices.each": "{price} per lesson", "prices.save": "Save {amount}", "prices.free1": "1 free lesson", "prices.freeN": "{n} free lessons", "prices.full": "Pay as you go",
     "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
-    "prices.note": "Prices in USD. Your bank or PayPal converts the amount to your currency at checkout. After paying, book each lesson in the calendar.",
+    "prices.note": "",
     "prices.item": "{n}-lesson package with Arturo", "prices.waMsg": "",
     "group.title": "Bring a friend", "group.lead": "Learn together in a small group of 2–4 people and pay less!",
     "group.badge": "About 25% less than private lessons", "group.plan": "{n} lessons a week", "group.month": "/month per person", "group.each": "{price} a lesson",
@@ -205,7 +205,7 @@ const T = {
     "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
     "prices.per": "за урок", "prices.total": "{total} разом", "prices.each": "{price} за урок", "prices.save": "Економія {amount}", "prices.free1": "1 урок у подарунок", "prices.freeN": "{n} уроки у подарунок", "prices.full": "Без пакета",
     "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
-    "prices.note": "Ціни в USD. Банк або PayPal конвертує суму у твою валюту під час оплати. Після оплати записуйся на кожен урок у календарі.",
+    "prices.note": "",
     "prices.item": "Пакет із {n} уроків з Артуро", "prices.waMsg": "",
     "group.title": "Приводь друга", "group.lead": "Навчайтеся разом у маленькій групі з 2–4 людей і платіть менше!",
     "group.badge": "Приблизно на 25% дешевше за індивідуальні уроки", "group.plan": "{n} уроки на тиждень", "group.month": "/місяць з людини", "group.each": "{price} за урок",
@@ -519,7 +519,11 @@ function renderPrices(t, lang) {
   });
   renderGroups(t, lang, cur);
   const note = document.querySelector("#prices .note");
-  if (note) note.textContent = fill(t["prices.note"], { number: YAPE.number + (YAPE.name ? " (" + YAPE.name + ")" : "") });
+  // Only the Spanish page has a note (the Yape/Plin number); hidden elsewhere
+  if (note) {
+    note.textContent = fill(t["prices.note"], { number: YAPE.number + (YAPE.name ? " (" + YAPE.name + ")" : "") });
+    note.hidden = !t["prices.note"];
+  }
 }
 
 // ===== "Bring a friend": small-group monthly plans, booked by message =====

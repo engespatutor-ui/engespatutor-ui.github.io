@@ -1003,3 +1003,7 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 @media (max-width: 600px) { .group-offer .group-lead { margin-bottom: 18px; } }
 /* Prices section ends with the Bring a friend box: same space below it as at the top of the section */
 .group-offer { margin-bottom: 0; }
+/* Space between the price cards and the Bring a friend box (the note only shows on the Spanish page) */
+#prices .note { margin: 26px 0 0; }
+#prices .group-offer { margin-top: 48px; }
+@media (max-width: 600px) { #prices .group-offer { margin-top: 36px; } }
