@@ -944,3 +944,6 @@ html[data-theme="dark"] .group-offer { border-color: rgba(127, 168, 224, .45); }
 html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 @media (max-width: 860px) { .hablamos { margin: 4px 0 18px; font-size: 1rem; } }
 @media (max-width: 600px) { .spanish-btn { display: block; width: 100%; text-align: center; } .spanish-note { text-align: center; width: 100%; } }
+/* Time zone note in the top-right corner, on the same row as Trial / Class */
+.cal-modes { align-items: center; }
+.cal-modes .tz-note { margin-left: auto; }
