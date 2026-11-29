@@ -927,3 +927,20 @@ html[data-theme="dark"] .group-offer { border-color: rgba(127, 168, 224, .45); }
 .group-offer { padding-top: 24px; }
 .group-offer .group-lead { margin-top: 24px; }
 @media (max-width: 600px) { .group-offer { padding-top: 20px; } .group-offer .group-lead { margin-top: 20px; } }
+
+/* Spanish section: "¿Hablamos?" bubble and message button */
+.hablamos {
+  display: inline-block; position: relative; margin: 18px 0 0; transform: rotate(-4deg);
+  background: #fff; color: #0057B7; font: 700 1.15rem "Montserrat", sans-serif;
+  padding: 10px 18px; border-radius: 18px;
+}
+.hablamos::after {
+  content: ""; position: absolute; left: 22px; bottom: -9px; border: 10px solid transparent;
+  border-top-color: #fff; border-bottom: 0;
+}
+.spanish-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 24px; }
+.spanish-btn { background: var(--yellow); color: #14213D; }
+.spanish-note { margin: 0; color: rgba(255, 255, 255, .85); font-size: .92rem; }
+html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
+@media (max-width: 860px) { .hablamos { margin: 4px 0 18px; font-size: 1rem; } }
+@media (max-width: 600px) { .spanish-btn { display: block; width: 100%; text-align: center; } .spanish-note { text-align: center; width: 100%; } }

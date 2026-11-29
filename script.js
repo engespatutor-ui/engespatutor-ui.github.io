@@ -91,6 +91,7 @@ const T = {
     "spanish.title": "I also teach Spanish",
     "spanish.p": "Spanish is my native language, and I teach it the same way I teach English: conversation first, in Spanish from the very first minute, adapted to your level and goals.",
     "spanish.l1": "Beginner to advanced", "spanish.l2": "Individual or group lessons", "spanish.l3": "Ask about it in your free trial lesson",
+    "spanish.btn": "Message me about Spanish", "spanish.note": "Ask me about levels, prices or times. ¡Te espero!", "spanish.msg": "¡Hola Arturo! I'm interested in Spanish lessons.",
     "prices.title": "Prices",
     "prices.sub": "Your first lesson is a free trial. The more lessons you take, the less each one costs.",
     "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.popular": "Most popular", "prices.best": "Best value",
@@ -143,6 +144,7 @@ const T = {
     "how.2": "Toca un horario libre en el calendario.", "how.3": "Pulsa \u201cReservar este horario\u201d y en la siguiente página añade tu nombre y email. Recibirás el enlace de la clase por email.",
     "how.notice": "Reserva con al menos 4 horas de antelación.", "how.note": "Los horarios rayados ya están ocupados.", "cal.trial": "Clase de prueba", "cal.class": "Clase", "cal.color": "Elige tu color", "cal.pick": "Elige un horario libre en el calendario.", "cal.book": "Reservar este horario →",
     "spanish.title": "", "spanish.p": "", "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
+    "spanish.btn": "", "spanish.note": "", "spanish.msg": "",
     "prices.title": "Precios",
     "prices.sub": "Tu primera clase es de prueba y gratis. Mientras más clases tomas, menos pagas por cada una.",
     "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.popular": "Más popular", "prices.best": "Mejor precio",
@@ -197,6 +199,7 @@ const T = {
     "spanish.title": "Також викладаю іспанську",
     "spanish.p": "Іспанська — моя рідна мова. Хочеш її вивчати? Запитай про це на безкоштовному пробному уроці.",
     "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
+    "spanish.btn": "Напиши мені про іспанську", "spanish.note": "Запитай про рівні, ціни чи розклад. ¡Te espero!", "spanish.msg": "",
     "prices.title": "Ціни",
     "prices.sub": "Перший урок — безкоштовний пробний. Що більше уроків, то дешевший кожен.",
     "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
@@ -251,6 +254,10 @@ function setLang(lang) {
   const ht = document.querySelector(".hello-text");
   if (ht) ht.textContent = HELLOS[lang];
   document.querySelectorAll(".how-pay").forEach(el => { el.hidden = !payOn(); });
+  // Spanish section: message button (WhatsApp, or Telegram on the Ukrainian page)
+  document.querySelectorAll(".spanish-btn").forEach(a => {
+    a.href = lang === "uk" ? "https://t.me/" + TELEGRAM : "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t["spanish.msg"]);
+  });
   equalizeGoalCards();
   renderCalendar();
 }

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=103">
+  <link rel="stylesheet" href="style.css?v=104">
   <script>
     // Pick the theme before the page draws, so there is no white flash
     (function () {
@@ -248,7 +248,10 @@
   <!-- SPANISH (EN: full, UA: short, ES: hidden) -->
   <section class="section spanish" data-hide-in="es">
     <div class="wrap spanish-inner">
-      <h2 data-i18n="spanish.title"></h2>
+      <div class="spanish-head">
+        <h2 data-i18n="spanish.title"></h2>
+        <p class="hablamos" aria-hidden="true">¿Hablamos? 👋</p>
+      </div>
       <div>
         <p data-i18n="spanish.p"></p>
         <ul class="ticks" data-only-in="en">
@@ -256,6 +259,10 @@
           <li data-i18n="spanish.l2"></li>
           <li data-i18n="spanish.l3"></li>
         </ul>
+        <div class="spanish-cta">
+          <a class="btn btn-hand spanish-btn" target="_blank" rel="noopener"><span data-i18n="spanish.btn"></span></a>
+          <p class="spanish-note" data-i18n="spanish.note"></p>
+        </div>
       </div>
     </div>
   </section>
