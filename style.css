@@ -1001,3 +1001,5 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 /* Plans and the WhatsApp row 1 point (8px) higher */
 .group-offer .group-lead { margin-bottom: 22px; }
 @media (max-width: 600px) { .group-offer .group-lead { margin-bottom: 18px; } }
+/* Prices section ends with the Bring a friend box: same space below it as at the top of the section */
+.group-offer { margin-bottom: 0; }
