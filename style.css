@@ -998,3 +998,6 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 /* "Bring a friend" intro text 1.5 points (12px) higher, more room above the plan boxes */
 .group-offer .group-lead { margin-top: 12px; margin-bottom: 30px; }
 @media (max-width: 600px) { .group-offer .group-lead { margin-top: 10px; margin-bottom: 26px; } }
+/* Plans and the WhatsApp row 1 point (8px) higher */
+.group-offer .group-lead { margin-bottom: 22px; }
+@media (max-width: 600px) { .group-offer .group-lead { margin-bottom: 18px; } }
