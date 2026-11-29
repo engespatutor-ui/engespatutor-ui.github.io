@@ -801,7 +801,7 @@ html[data-theme="dark"] .how-steps li::before { background: #F2B935; color: #132
   .schedule { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; padding: 28px 28px 28px 30px; }
   .schedule-info { flex-direction: column; align-items: stretch; gap: 0; }
   .schedule-text { padding-bottom: 12px; }
-  .schedule .mascot { order: 2; margin: auto 0 17px auto; padding-top: 28px; width: 118px; }
+  .schedule .mascot { order: 2; margin: auto 0 5px auto; padding-top: 28px; width: 118px; }
   .mascot .arm-down { display: none; }
 }
 /* Phones/tablets: title, steps, then mascot (pointing down) sitting on the calendar */
@@ -981,3 +981,13 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 .spanish-media .spanish-photo { max-width: 360px; }
 @media (min-width: 861px) { .spanish-media { position: relative; left: 16px; } }
 .spanish-media .hablamos { margin-bottom: 33px; }
+
+/* Spanish title in the handwritten font (same as "DM me on Telegram") */
+.spanish-title { font-family: "Caveat", cursive; font-weight: 700; font-size: 3.2rem; line-height: 1.05; }
+@media (max-width: 600px) { .spanish-title { font-size: 2.6rem; } }
+/* Message button and the note under it: 2 points (16px) lower */
+.spanish-cta { margin-top: 40px; }
+/* Photo and its bubble: 2 points up, 3 points (24px) further right on desktop */
+@media (min-width: 861px) { .spanish-media { left: 0; top: -16px; } }
+@media (min-width: 1100px) { .spanish-media { left: 40px; } }
+.spanish { overflow-x: clip; }
