@@ -991,3 +991,7 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 @media (min-width: 861px) { .spanish-media { left: 0; top: -16px; } }
 @media (min-width: 1100px) { .spanish-media { left: 40px; } }
 .spanish { overflow-x: clip; }
+
+/* Lesson cards + "Book a free trial" and the schedule panel are separate blocks: more space between them */
+.schedule { margin-top: 80px; }
+@media (max-width: 600px) { .schedule { margin-top: 56px; } }
