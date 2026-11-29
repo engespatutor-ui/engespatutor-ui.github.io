@@ -6,8 +6,8 @@ const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 const PACKS = [
   { n: 1,  usd: 16,  pen: 45 },
   { n: 4,  usd: 60,  pen: 165 },
-  { n: 8,  usd: 110, pen: 315, tag: "popular" },
-  { n: 12, usd: 160, pen: 450, tag: "best" }
+  { n: 8,  usd: 110, pen: 315, tag: "popular", month: true },
+  { n: 12, usd: 160, pen: 450, tag: "best", month: true }
 ];
 const PRICES = { single: PACKS[0].usd };
 // "Bring a friend" small groups (2–4 people): monthly price per person, for 2 or 3 lessons a week
@@ -93,7 +93,7 @@ const T = {
     "spanish.l1": "Beginner to advanced", "spanish.l2": "Individual or group lessons", "spanish.l3": "Ask about it in your free trial lesson",
     "prices.title": "Prices",
     "prices.sub": "Your first lesson is a free trial. The more lessons you take, the less each one costs.",
-    "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.popular": "Most popular", "prices.best": "Best value",
+    "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.popular": "Most popular", "prices.best": "Best value",
     "prices.per": "per lesson", "prices.total": "{total} total", "prices.each": "{price} per lesson", "prices.save": "Save {amount}", "prices.free1": "1 free lesson", "prices.freeN": "{n} free lessons", "prices.full": "Pay as you go",
     "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
     "prices.note": "Prices in USD. Your bank or PayPal converts the amount to your currency at checkout. After paying, book each lesson in the calendar.",
@@ -145,7 +145,7 @@ const T = {
     "spanish.title": "", "spanish.p": "", "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "prices.title": "Precios",
     "prices.sub": "Tu primera clase es de prueba y gratis. Mientras más clases tomas, menos pagas por cada una.",
-    "prices.one": "1 clase", "prices.n": "{n} clases", "prices.popular": "Más popular", "prices.best": "Mejor precio",
+    "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.popular": "Más popular", "prices.best": "Mejor precio",
     "prices.per": "por clase", "prices.total": "{total} en total", "prices.each": "{price} por clase", "prices.save": "Ahorras {amount}", "prices.free1": "1 clase gratis", "prices.freeN": "{n} clases gratis", "prices.full": "Sin paquete",
     "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
     "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp. Con PayPal pagas en USD. Después de pagar, reserva cada clase en el calendario.",
@@ -199,7 +199,7 @@ const T = {
     "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "prices.title": "Ціни",
     "prices.sub": "Перший урок — безкоштовний пробний. Що більше уроків, то дешевший кожен.",
-    "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
+    "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
     "prices.per": "за урок", "prices.total": "{total} разом", "prices.each": "{price} за урок", "prices.save": "Економія {amount}", "prices.free1": "1 урок у подарунок", "prices.freeN": "{n} уроки у подарунок", "prices.full": "Без пакета",
     "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
     "prices.note": "Ціни в USD. Банк або PayPal конвертує суму у твою валюту під час оплати. Після оплати записуйся на кожен урок у календарі.",
@@ -466,7 +466,7 @@ function renderPrices(t, lang) {
     if (p.tag) card.append(el("span", "tag", t[p.tag === "best" ? "prices.best" : "prices.popular"]));
     // Ukrainian: 2–4 take "уроки", 5+ take "уроків"
     const few = t["prices.n2"] && [2, 3, 4].includes(p.n % 10) && !(p.n % 100 >= 12 && p.n % 100 <= 14);
-    card.append(el("h3", null, p.n === 1 ? t["prices.one"] : fill(t[few ? "prices.n2" : "prices.n"], { n: p.n })));
+    card.append(el("h3", null, p.n === 1 ? t["prices.one"] : fill(t[p.month ? "prices.nMonth" : few ? "prices.n2" : "prices.n"], { n: p.n })));
     // Total price big, the full price (single-lesson rate) crossed out next to it, per-lesson price below
     const save = base * p.n - p[cur];
     const amt = el("p", "amount");
