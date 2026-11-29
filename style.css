@@ -1038,3 +1038,5 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 html:not([data-theme="dark"]) .schedule { background: #EAF2FC; }
 html:not([data-theme="dark"]) .schedule-text .how-notice { background: #FFF1A8; }
 html:not([data-theme="dark"]) .schedule .cal-box { border-color: #D5E3F5; }
+/* Prices intro runs the full width (one line on desktop) */
+.sub { max-width: none; }

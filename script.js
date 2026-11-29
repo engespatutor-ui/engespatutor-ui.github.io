@@ -150,7 +150,7 @@ const T = {
     "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.popular": "Más popular", "prices.best": "Mejor precio",
     "prices.per": "por clase", "prices.total": "{total} en total", "prices.each": "{price} por clase", "prices.save": "Ahorras {amount}", "prices.free1": "1 clase gratis", "prices.freeN": "{n} clases gratis", "prices.full": "Sin paquete",
     "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
-    "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp. Con PayPal pagas en USD. Después de pagar, reserva cada clase en el calendario.",
+    "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp.",
     "prices.item": "Paquete de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
     "group.title": "Trae a un amigo", "group.lead": "Aprendan juntos en un grupo pequeño de 2 a 4 personas ¡y paguen menos!",
     "group.badge": "Más de 25% menos que las clases privadas", "group.plan": "{n} clases por semana", "group.month": "/mes por persona", "group.each": "{price} por clase",
