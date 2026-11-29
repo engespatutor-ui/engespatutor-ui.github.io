@@ -1033,3 +1033,8 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 .schedule-text h3 { margin-top: 8px; }
 .how-steps { margin-top: 24px; }
 @media (max-width: 860px) { .schedule-text .how-steps { margin-top: 8px; } }
+
+/* Light mode booking panel in soft blue; yellow notes stand out more */
+html:not([data-theme="dark"]) .schedule { background: #EAF2FC; }
+html:not([data-theme="dark"]) .schedule-text .how-notice { background: #FFF1A8; }
+html:not([data-theme="dark"]) .schedule .cal-box { border-color: #D5E3F5; }
