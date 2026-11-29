@@ -6,8 +6,8 @@ const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 const PACKS = [
   { n: 1,  usd: 16,  pen: 45 },
   { n: 4,  usd: 60,  pen: 165 },
-  { n: 8,  usd: 110, pen: 315, tag: "popular", month: true },
-  { n: 12, usd: 160, pen: 450, tag: "best", month: true }
+  { n: 8,  usd: 110, pen: 315, tag: "popular" },
+  { n: 12, usd: 160, pen: 450, tag: "best" }
 ];
 const PRICES = { single: PACKS[0].usd };
 // "Bring a friend" small groups (2–4 people): monthly price per person, for 2 or 3 lessons a week
@@ -527,7 +527,7 @@ function renderGroups(t, lang, cur) {
   GROUP_PLANS.forEach((g, i) => {
     const lessons = g.perWeek * 4;
     const card = el("div", "group-plan");
-    card.append(el("p", "group-plan-name", fill(t["group.plan"], { n: g.perWeek })));
+    card.append(el("p", "group-plan-name", fill(t["prices.nMonth"], { n: lessons })));
     const price = el("p", "group-price");
     price.append(document.createTextNode(money(g[cur], cur)), el("span", null, " " + t["group.month"]));
     card.append(price);
