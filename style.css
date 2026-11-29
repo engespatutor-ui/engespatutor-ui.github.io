@@ -977,3 +977,7 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
   .spanish-text { grid-row: 3; }
   .spanish-media .spanish-photo { max-width: 100%; }
 }
+/* Photo a little smaller and 2 points (16px) to the right; bubble 2 points higher */
+.spanish-media .spanish-photo { max-width: 360px; }
+@media (min-width: 861px) { .spanish-media { position: relative; left: 16px; } }
+.spanish-media .hablamos { margin-bottom: 33px; }
