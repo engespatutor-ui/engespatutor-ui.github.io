@@ -857,3 +857,43 @@ html[data-theme="dark"] #goals .card { border-left-color: #F2B935; }
 /* Dark mode: brand-yellow headphones so they stand out from the dark background */
 html[data-theme="dark"] svg .hp-band[stroke] { stroke: #FFD500; }
 html[data-theme="dark"] svg .hp-cup[fill] { fill: #FFD500; }
+
+/* ===== Lesson packages ===== */
+.grid.four { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+.prices .price { display: flex; flex-direction: column; align-items: center; padding: 34px 20px 24px; transition: transform .15s, box-shadow .15s; }
+.prices .price:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(20, 33, 61, .10); }
+.prices .price h3 { margin: 0 0 6px; }
+.prices .amount { font-size: 2.3rem; line-height: 1.1; }
+.prices .amount-per { display: block; font: 500 .85rem "Inter", sans-serif; color: var(--muted); margin-top: 4px; }
+.price-total { margin: 14px 0 0; font-weight: 600; color: var(--ink); }
+.price-save { margin: 8px 0 0; display: inline-block; background: #DDF3E4; color: #1B6B3A; font-weight: 700; font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
+.price-save.none { background: transparent; }
+.price-or { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.price-actions { margin-top: auto; padding-top: 18px; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.price-actions .pay-btn, .price-actions form .pay-btn { display: block; width: 100%; }
+.pay-btn-ghost { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.price.featured { border: 2px solid var(--blue); transform: scale(1.03); box-shadow: 0 12px 32px rgba(0, 87, 183, .16); }
+.price.featured:hover { transform: scale(1.03) translateY(-3px); }
+.price.best { border: 2px solid var(--yellow); }
+.price.best .tag { background: var(--yellow); color: #14213D; }
+.pay-pack { color: var(--muted); font-weight: 600; font-size: .85rem; text-decoration: underline; }
+html[data-theme="dark"] .price-save { background: rgba(76, 175, 110, .22); color: #9BE3B4; }
+html[data-theme="dark"] .pay-btn-ghost { color: #8FB8FF; box-shadow: inset 0 0 0 2px #8FB8FF; }
+html[data-theme="dark"] .price.best { border-color: #F2B935; }
+@media (max-width: 1000px) { .grid.four { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; } }
+@media (max-width: 600px) {
+  .grid.four { grid-template-columns: 1fr; gap: 20px; margin-top: 26px; }
+  .price.featured, .price.featured:hover { transform: none; }
+  /* Compact cards: name and per-lesson price on the left, total and saving on the right */
+  .prices .price { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; text-align: left; padding: 22px 18px 18px; }
+  .prices .price h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: 1.05rem; }
+  .prices .amount { grid-column: 1; grid-row: 2 / 4; font-size: 1.8rem; margin: 2px 0 0 !important; white-space: nowrap; }
+  .prices .amount-per { display: block; font-size: .8rem; margin: 0; }
+  .price-total { grid-column: 2; grid-row: 1; margin: 0; text-align: right; font-size: .9rem; }
+  .price-save { grid-column: 2; grid-row: 2; margin: 4px 0 0; justify-self: end; }
+  .price-save.none { display: none; }
+  .price-or { grid-column: 2; grid-row: 3; margin: 4px 0 0; text-align: right; font-size: .8rem; }
+  .price-actions { grid-column: 1 / -1; grid-row: 4; padding-top: 14px; }
+}
+html[data-theme="dark"] .price-save.none { background: transparent; }
+.price-actions .pay-btn { padding: 10px 12px; }

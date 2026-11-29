@@ -1,8 +1,15 @@
 // ===== Settings you may want to change =====
 const BOOKING_URL = "https://calendly.com/engespatutor/30min";
 
-// Prices in USD. Replace null with a number, e.g. single: 15
-const PRICES = { single: 15, pack5: null, pack10: null };
+// Lesson packages. usd = PayPal price (covers PayPal's fees), pen = Yape/Plin price in soles (Spanish page).
+// tag: "popular" or "best" adds a ribbon to that card.
+const PACKS = [
+  { n: 1,  usd: 16,  pen: 45 },
+  { n: 4,  usd: 60,  pen: 165 },
+  { n: 8,  usd: 110, pen: 315, tag: "popular" },
+  { n: 12, usd: 160, pen: 450, tag: "best" }
+];
+const PRICES = { single: PACKS[0].usd };
 
 // The calendar's free times come straight from Calendly (your working hours, the 4-hour notice,
 // bookings and Google Calendar blocks), through the connector in the engespatutor-calendly folder.
@@ -22,7 +29,7 @@ const PRICE_PEN = 45;                    // Yape/Plin price of one lesson in sol
 const WHATSAPP = "51930168969";                       // where students send the Yape/Plin screenshot: digits with country code, e.g. 51987654321
 const SITE_URL = "https://engespatutor-ui.github.io/";
 // Calendly fills its first booking question ("Trial or paid?") with these answers
-const TAG = { trial: "Trial", paypal: "Paid – PayPal", yape: "Paid – Yape/Plin" };
+const TAG = { trial: "Trial", paypal: "Paid – PayPal", yape: "Paid – Yape/Plin", pack: "Package" };
 
 // ===== Light / dark theme =====
 // Starts from the visitor's saved choice, otherwise their device setting. ?theme=dark|light forces one.
@@ -79,10 +86,13 @@ const T = {
     "spanish.p": "Spanish is my native language, and I teach it the same way I teach English: conversation first, in Spanish from the very first minute, adapted to your level and goals.",
     "spanish.l1": "Beginner to advanced", "spanish.l2": "Individual or group lessons", "spanish.l3": "Ask about it in your free trial lesson",
     "prices.title": "Prices",
-    "prices.sub": "Simple rates in US dollars. Your first lesson is a free trial.",
-    "prices.p1": "Single lesson", "prices.p5": "5-lesson pack", "prices.p10": "10-lesson pack",
-    "prices.popular": "Most popular", "prices.per": "per lesson", "prices.soon": "Coming soon",
-    "prices.note": "Prices in USD. Your bank or payment provider converts the amount to your currency at checkout.",
+    "prices.sub": "Your first lesson is a free trial. The more lessons you take, the less each one costs.",
+    "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.popular": "Most popular", "prices.best": "Best value",
+    "prices.per": "per lesson", "prices.total": "{total} total", "prices.save": "Save {amount}", "prices.free1": "1 free lesson", "prices.freeN": "{n} free lessons", "prices.full": "Pay as you go",
+    "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
+    "prices.note": "Prices in USD. Your bank or PayPal converts the amount to your currency at checkout. After paying, book each lesson in the calendar.",
+    "prices.item": "{n}-lesson package with Arturo", "prices.waMsg": "",
+    "pay.havePack": "I have a package: book this time →", "paid.packText": "Your {n}-lesson package is ready. Now book your first lesson.", "paid.packBtn": "Book my first lesson →",
     "reviews.title": "What students say",
     "final.title": "Not sure if it's for you? Try a free lesson!",
     "footer.follow": "Follow on Instagram:"
@@ -124,10 +134,13 @@ const T = {
     "how.notice": "Reserva con al menos 4 horas de antelación.", "how.note": "Los horarios rayados ya están ocupados.", "cal.trial": "Clase de prueba", "cal.class": "Clase", "cal.color": "Elige tu color", "cal.pick": "Elige un horario libre en el calendario.", "cal.book": "Reservar este horario →",
     "spanish.title": "", "spanish.p": "", "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "prices.title": "Precios",
-    "prices.sub": "Tarifas sencillas en dólares (USD). Tu primera clase es de prueba y gratis.",
-    "prices.p1": "1 clase", "prices.p5": "Paquete de 5 clases", "prices.p10": "Paquete de 10 clases",
-    "prices.popular": "Más popular", "prices.per": "por clase", "prices.soon": "Próximamente",
-    "prices.note": "Precios en USD. Tu banco o el sistema de pago convierte el importe a tu moneda al pagar.",
+    "prices.sub": "Tu primera clase es de prueba y gratis. Mientras más clases tomas, menos pagas por cada una.",
+    "prices.one": "1 clase", "prices.n": "{n} clases", "prices.popular": "Más popular", "prices.best": "Mejor precio",
+    "prices.per": "por clase", "prices.total": "{total} en total", "prices.save": "Ahorras {amount}", "prices.free1": "1 clase gratis", "prices.freeN": "{n} clases gratis", "prices.full": "Sin paquete",
+    "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
+    "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp. Con PayPal pagas en USD. Después de pagar, reserva cada clase en el calendario.",
+    "prices.item": "Paquete de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
+    "pay.havePack": "Tengo un paquete: reservar este horario →", "paid.packText": "Tu paquete de {n} clases está listo. Ahora reserva tu primera clase.", "paid.packBtn": "Reservar mi primera clase →",
     "reviews.title": "Lo que dicen mis alumnos",
     "final.title": "¿No sabes si es para ti? ¡Prueba una clase gratis!",
     "footer.follow": "Sígueme en Instagram:"
@@ -171,10 +184,13 @@ const T = {
     "spanish.p": "Іспанська — моя рідна мова. Хочеш її вивчати? Запитай про це на безкоштовному пробному уроці.",
     "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "prices.title": "Ціни",
-    "prices.sub": "Прості ціни в доларах США. Перший урок — безкоштовний пробний.",
-    "prices.p1": "1 урок", "prices.p5": "Пакет із 5 уроків", "prices.p10": "Пакет із 10 уроків",
-    "prices.popular": "Найпопулярніше", "prices.per": "за урок", "prices.soon": "Скоро",
-    "prices.note": "Ціни в USD. Банк або платіжна система конвертує суму у твою валюту під час оплати.",
+    "prices.sub": "Перший урок — безкоштовний пробний. Що більше уроків, то дешевший кожен.",
+    "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
+    "prices.per": "за урок", "prices.total": "{total} разом", "prices.save": "Економія {amount}", "prices.free1": "1 урок у подарунок", "prices.freeN": "{n} уроки у подарунок", "prices.full": "Без пакета",
+    "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
+    "prices.note": "Ціни в USD. Банк або PayPal конвертує суму у твою валюту під час оплати. Після оплати записуйся на кожен урок у календарі.",
+    "prices.item": "Пакет із {n} уроків з Артуро", "prices.waMsg": "",
+    "pay.havePack": "У мене є пакет: записатися на цей час →", "paid.packText": "Твій пакет із {n} уроків готовий. Тепер запишись на перший урок.", "paid.packBtn": "Записатися на перший урок →",
     "reviews.title": "Відгуки учнів",
     "final.title": "Сумніваєшся, чи це для тебе? Спробуй безкоштовний урок!",
     "footer.follow": "Instagram:"
@@ -209,11 +225,7 @@ function setLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n] ?? ""; });
   document.querySelectorAll("[data-hide-in]").forEach(el => { el.hidden = el.dataset.hideIn === lang; });
   document.querySelectorAll("[data-only-in]").forEach(el => { el.hidden = el.dataset.onlyIn !== lang; });
-  document.querySelectorAll("[data-price]").forEach(el => {
-    const v = PRICES[el.dataset.price];
-    el.textContent = v == null ? t["prices.soon"] : "$" + v;
-    el.classList.toggle("soon", v == null);
-  });
+  renderPrices(t, lang);
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   try { localStorage.setItem("lang", lang); } catch (e) {}
   // Greeting starts in the language the visitor chose
@@ -417,6 +429,71 @@ function el(tag, cls, text) {
 }
 
 // The box under the calendar: PayPal button, plus Yape/Plin on the Spanish page
+// ===== Price cards: per-lesson price big, total and savings below, a buy button on each =====
+function money(v, cur) {
+  const r = Math.round(v * 100) / 100;
+  const txt = Number.isInteger(r) ? String(r) : r.toFixed(2);
+  return cur === "pen" ? "S/ " + txt : "$" + txt;
+}
+function renderPrices(t, lang) {
+  const box = document.querySelector(".prices");
+  if (!box) return;
+  box.replaceChildren();
+  const soles = lang === "es" && PRICE_PEN && YAPE.number;
+  const cur = soles ? "pen" : "usd";
+  const base = PACKS[0][cur];
+  const back = SITE_URL + "?lang=" + lang;
+  PACKS.forEach(p => {
+    const card = el("article", "card price" + (p.tag === "popular" ? " featured" : "") + (p.tag === "best" ? " best" : ""));
+    if (p.tag) card.append(el("span", "tag", t[p.tag === "best" ? "prices.best" : "prices.popular"]));
+    // Ukrainian: 2–4 take "уроки", 5+ take "уроків"
+    const few = t["prices.n2"] && [2, 3, 4].includes(p.n % 10) && !(p.n % 100 >= 12 && p.n % 100 <= 14);
+    card.append(el("h3", null, p.n === 1 ? t["prices.one"] : fill(t[few ? "prices.n2" : "prices.n"], { n: p.n })));
+    const amt = el("p", "amount");
+    amt.append(document.createTextNode(money(p[cur] / p.n, cur)), el("span", "amount-per", " " + t["prices.per"]));
+    card.append(amt);
+    const save = base * p.n - p[cur];
+    card.append(el("p", "price-total", p.n === 1 ? t["prices.full"] : fill(t["prices.total"], { total: money(p[cur], cur) })));
+    // A saving worth whole lessons reads better as "free lessons"
+    const free = save > 0 && save % base === 0 ? save / base : 0;
+    const saveTxt = free ? (free === 1 ? t["prices.free1"] : fill(t["prices.freeN"], { n: free })) : fill(t["prices.save"], { amount: money(save, cur) });
+    card.append(el("p", "price-save" + (save > 0 ? "" : " none"), save > 0 ? saveTxt : "\u00a0"));
+    if (soles) card.append(el("p", "price-or", fill(t["prices.or"], { usd: money(p.usd, "usd") })));
+    const acts = el("div", "price-actions");
+    if (p.n === 1) {
+      const a = el("a", "pay-btn pay-btn-pp", t["prices.pick"]);
+      a.href = "#schedule";
+      acts.append(a);
+    } else {
+      if (soles && WHATSAPP) {
+        const y = el("a", "pay-btn pay-btn-yape", t["prices.yape"]);
+        y.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(fill(t["prices.waMsg"], { n: p.n, amount: money(p.pen, "pen") }));
+        y.target = "_blank"; y.rel = "noopener";
+        acts.append(y);
+      }
+      if (PAYPAL_ID) {
+        const f = el("form", "pay-paypal");
+        f.method = "post";
+        f.action = "https://www.paypal.com/cgi-bin/webscr";
+        const fields = {
+          cmd: "_xclick", business: PAYPAL_ID, item_name: fill(t["prices.item"], { n: p.n }),
+          amount: String(p.usd), currency_code: "USD", no_shipping: "1", charset: "utf-8", rm: "1",
+          return: back + "&paid=paypal&pack=" + p.n + "#schedule", cancel_return: back + "#prices"
+        };
+        Object.entries(fields).forEach(([k, v]) => { const i = el("input"); i.type = "hidden"; i.name = k; i.value = v; f.append(i); });
+        const b = el("button", "pay-btn " + (soles ? "pay-btn-ghost" : "pay-btn-pp"), t["prices.buy"]);
+        b.type = "submit";
+        f.append(b);
+        acts.append(f);
+      }
+    }
+    card.append(acts);
+    box.append(card);
+  });
+  const note = document.querySelector("#prices .note");
+  if (note) note.textContent = fill(t["prices.note"], { number: YAPE.number + (YAPE.name ? " (" + YAPE.name + ")" : "") });
+}
+
 function renderPayPanel(panel, t, lang, when, slotUrl) {
   panel.replaceChildren();
   const head = el("p", "pay-head");
@@ -456,13 +533,19 @@ function renderPayPanel(panel, t, lang, when, slotUrl) {
     }
     panel.append(y);
   }
+  // Students who already bought a package book without paying again
+  const pk = el("a", "pay-pack", t["pay.havePack"]);
+  pk.href = tagUrl(slotUrl, TAG.pack);
+  pk.target = "_blank"; pk.rel = "noopener";
+  panel.append(pk);
   panel.hidden = false;
 }
 
 // Back from PayPal: "Thank you" box with the button that opens Calendly on the paid time
 const paidParams = new URLSearchParams(location.search);
 let paidSlot = paidParams.get("paid") === "paypal" ? Number(paidParams.get("slot")) || 0 : 0;
-let paidShown = !!paidSlot;
+const paidPack = paidParams.get("paid") === "paypal" ? Number(paidParams.get("pack")) || 0 : 0;
+let paidShown = !!(paidSlot || paidPack);
 function renderPaidBanner(box, t, fmtDayName, fmtTime) {
   const ban = box.querySelector(".paid-banner");
   if (!ban) return;
@@ -472,7 +555,16 @@ function renderPaidBanner(box, t, fmtDayName, fmtTime) {
   close.type = "button";
   close.setAttribute("aria-label", t["paid.close"]);
   close.addEventListener("click", () => { paidShown = false; ban.hidden = true; });
-  ban.append(close, el("p", "paid-title", "✅ " + t["paid.title"]), el("p", "paid-text", t["paid.text"]));
+  ban.append(close, el("p", "paid-title", "✅ " + t["paid.title"]),
+    el("p", "paid-text", paidPack ? fill(t["paid.packText"], { n: paidPack }) : t["paid.text"]));
+  if (paidPack) {
+    const go = el("a", "pay-btn pay-btn-pp", t["paid.packBtn"]);
+    go.href = tagUrl(BOOKING_URL, "Package " + paidPack + " – PayPal");
+    go.target = "_blank"; go.rel = "noopener";
+    ban.append(go);
+    ban.hidden = false;
+    return;
+  }
   // The paid time if it's still free, otherwise Calendly's normal page to pick another
   const direct = paidSlot && (freeSlots.class || freeSlots.trial).get(paidSlot);
   const go = el("a", "pay-btn pay-btn-pp",
