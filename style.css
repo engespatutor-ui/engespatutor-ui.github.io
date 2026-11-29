@@ -947,3 +947,5 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 /* Time zone note in the top-right corner, on the same row as Trial / Class */
 .cal-modes { align-items: center; }
 .cal-modes .tz-note { margin-left: auto; }
+/* 2 points (16px) more space between the Trial / Class buttons and the calendar */
+.cal-modes { margin-bottom: 16px; }
