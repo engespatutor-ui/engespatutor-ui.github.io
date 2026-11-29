@@ -1018,3 +1018,13 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 .method { max-width: none; }
 /* Phones: no subtitle under "Book your lesson!", so close the empty row it left */
 @media (max-width: 860px) { .schedule-text h3 { margin-bottom: 0; } .schedule-text .how-steps { margin-top: 0; } }
+
+/* Booking steps column: a little more breathing room between steps, notes and the last line */
+.how-steps { gap: 14px; }
+.schedule-text .how-notice { margin-top: 22px; padding: 12px 14px; }
+.schedule-text .how-pay { margin-top: 12px; }
+.schedule-text .how-note { margin-top: 22px; }
+@media (max-width: 860px) {
+  .schedule-text .how-notice { margin: 16px 0 2px; }
+  .schedule-text .how-pay { margin-top: 12px; }
+}
