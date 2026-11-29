@@ -951,3 +951,11 @@ html[data-theme="dark"] .spanish-btn { background: #F2B935; color: #13203A; }
 .cal-modes { margin-bottom: 8px; }
 /* Time zone note 1.5 points (12px) in from the right edge */
 .cal-modes .tz-note { margin-right: 12px; }
+
+/* Spanish section photo */
+.spanish-photo {
+  display: block; width: 100%; max-width: 360px; height: auto; margin-top: 24px;
+  border-radius: 16px; border: 4px solid #fff; transform: rotate(2deg);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .25);
+}
+@media (max-width: 860px) { .spanish-photo { max-width: 100%; margin: 0 0 22px; transform: none; } }
