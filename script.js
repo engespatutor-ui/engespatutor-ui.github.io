@@ -95,7 +95,7 @@ const T = {
     "prices.title": "Prices",
     "prices.sub": "Your first lesson is a free trial. Packages are monthly: the more lessons you take each month, the less each one costs.",
     "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.monthly": "Monthly package", "prices.once": "Single payment", "prices.popular": "Most popular", "prices.best": "Best value",
-    "prices.per": "per lesson", "prices.total": "{total} total", "prices.each": "{price} per lesson", "prices.save": "Save {amount}", "prices.free1": "1 free lesson", "prices.freeN": "{n} free lessons", "prices.full": "Pay as you go",
+    "prices.per": "per lesson", "prices.total": "{total} total", "prices.each": "{price} per lesson", "prices.save": "Save {amount}", "prices.full": "Pay as you go",
     "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
     "prices.note": "",
     "prices.item": "Monthly package of {n} lessons with Arturo", "prices.waMsg": "",
@@ -148,7 +148,7 @@ const T = {
     "prices.title": "Precios",
     "prices.sub": "Tu primera clase es de prueba y gratis. Los paquetes son mensuales: mientras más clases tomas al mes, menos pagas por cada una.",
     "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.monthly": "Paquete mensual", "prices.once": "Pago único", "prices.popular": "Más popular", "prices.best": "Mejor precio",
-    "prices.per": "por clase", "prices.total": "{total} en total", "prices.each": "{price} por clase", "prices.save": "Ahorras {amount}", "prices.free1": "1 clase gratis", "prices.freeN": "{n} clases gratis", "prices.full": "Sin paquete",
+    "prices.per": "por clase", "prices.total": "{total} en total", "prices.each": "{price} por clase", "prices.save": "Ahorras {amount}", "prices.full": "Sin paquete",
     "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
     "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp.",
     "prices.item": "Paquete mensual de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
@@ -203,7 +203,7 @@ const T = {
     "prices.title": "Ціни",
     "prices.sub": "Перший урок — безкоштовний пробний. Пакети місячні: що більше уроків на місяць, то дешевший кожен.",
     "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.nMonth2": "{n} уроки на місяць", "prices.monthly": "Місячний пакет", "prices.once": "Разова оплата", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
-    "prices.per": "за урок", "prices.total": "{total} разом", "prices.each": "{price} за урок", "prices.save": "Економія {amount}", "prices.free1": "1 урок у подарунок", "prices.freeN": "{n} уроки у подарунок", "prices.full": "Без пакета",
+    "prices.per": "за урок", "prices.total": "{total} разом", "prices.each": "{price} за урок", "prices.save": "Економія {amount}", "prices.full": "Без пакета",
     "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
     "prices.note": "",
     "prices.item": "Місячний пакет із {n} уроків з Артуро", "prices.waMsg": "",
@@ -482,10 +482,7 @@ function renderPrices(t, lang) {
     amt.append(el("span", "amount-per", t[p.n === 1 ? "prices.once" : "prices.monthly"]));
     card.append(amt);
     card.append(el("p", "price-total", p.n === 1 ? t["prices.full"] : fill(t["prices.each"], { price: money(p[cur] / p.n, cur) })));
-    // A saving worth whole lessons reads better as "free lessons"
-    const free = save > 0 && save % base === 0 ? save / base : 0;
-    const saveTxt = free ? (free === 1 ? t["prices.free1"] : fill(t["prices.freeN"], { n: free })) : fill(t["prices.save"], { amount: money(save, cur) });
-    card.append(el("p", "price-save" + (save > 0 ? "" : " none"), save > 0 ? saveTxt : "\u00a0"));
+    card.append(el("p", "price-save" + (save > 0 ? "" : " none"), save > 0 ? fill(t["prices.save"], { amount: money(save, cur) }) : "\u00a0"));
     if (soles) card.append(el("p", "price-or", fill(t["prices.or"], { usd: money(p.usd, "usd") })));
     const acts = el("div", "price-actions");
     if (p.n === 1) {
