@@ -93,12 +93,12 @@ const T = {
     "spanish.l1": "Beginner to advanced", "spanish.l2": "Individual or group lessons", "spanish.l3": "Ask about it in your free trial lesson",
     "spanish.btn": "Message me about Spanish", "spanish.note": "Ask me about levels, prices or times. ¡Te espero!", "spanish.msg": "¡Hola Arturo! I'm interested in Spanish lessons.",
     "prices.title": "Prices",
-    "prices.sub": "Your first lesson is a free trial. The more lessons you take, the less each one costs.",
-    "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.popular": "Most popular", "prices.best": "Best value",
+    "prices.sub": "Your first lesson is a free trial. Packages are monthly: the more lessons you take each month, the less each one costs.",
+    "prices.one": "1 lesson", "prices.n": "{n} lessons", "prices.nMonth": "{n} lessons a month", "prices.monthly": "Monthly package", "prices.once": "Single payment", "prices.popular": "Most popular", "prices.best": "Best value",
     "prices.per": "per lesson", "prices.total": "{total} total", "prices.each": "{price} per lesson", "prices.save": "Save {amount}", "prices.free1": "1 free lesson", "prices.freeN": "{n} free lessons", "prices.full": "Pay as you go",
     "prices.buy": "Buy with PayPal", "prices.pick": "Choose a time", "prices.yape": "Pay with Yape/Plin", "prices.or": "or {usd} with PayPal",
     "prices.note": "",
-    "prices.item": "{n}-lesson package with Arturo", "prices.waMsg": "",
+    "prices.item": "Monthly package of {n} lessons with Arturo", "prices.waMsg": "",
     "group.title": "Bring a friend", "group.lead": "Learn together in a small group of 2–4 people and pay less!",
     "group.badge": "About 25% less than private lessons", "group.plan": "{n} lessons a week", "group.month": "/month per person", "group.each": "{price} a lesson",
     "group.fast": "Faster progress", "group.btn": "Ask about a group on WhatsApp", "group.msg": "Hi Arturo! I'd like group lessons with a friend (Bring a friend).",
@@ -146,12 +146,12 @@ const T = {
     "spanish.title": "", "spanish.p": "", "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "spanish.btn": "", "spanish.note": "", "spanish.msg": "",
     "prices.title": "Precios",
-    "prices.sub": "Tu primera clase es de prueba y gratis. Mientras más clases tomas, menos pagas por cada una.",
-    "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.popular": "Más popular", "prices.best": "Mejor precio",
+    "prices.sub": "Tu primera clase es de prueba y gratis. Los paquetes son mensuales: mientras más clases tomas al mes, menos pagas por cada una.",
+    "prices.one": "1 clase", "prices.n": "{n} clases", "prices.nMonth": "{n} clases por mes", "prices.monthly": "Paquete mensual", "prices.once": "Pago único", "prices.popular": "Más popular", "prices.best": "Mejor precio",
     "prices.per": "por clase", "prices.total": "{total} en total", "prices.each": "{price} por clase", "prices.save": "Ahorras {amount}", "prices.free1": "1 clase gratis", "prices.freeN": "{n} clases gratis", "prices.full": "Sin paquete",
     "prices.buy": "Pagar con PayPal", "prices.pick": "Elegir un horario", "prices.yape": "Pagar con Yape/Plin", "prices.or": "o {usd} con PayPal",
     "prices.note": "Yape/Plin: envía el monto al {number} y mándame la captura por WhatsApp.",
-    "prices.item": "Paquete de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
+    "prices.item": "Paquete mensual de {n} clases con Arturo", "prices.waMsg": "¡Hola Arturo! Quiero el paquete de {n} clases ({amount}). Te envío la captura del Yape/Plin:",
     "group.title": "Trae a un amigo", "group.lead": "Aprendan juntos en un grupo pequeño de 2 a 4 personas ¡y paguen menos!",
     "group.badge": "Más de 25% menos que las clases privadas", "group.plan": "{n} clases por semana", "group.month": "/mes por persona", "group.each": "{price} por clase",
     "group.fast": "Avanzas más rápido", "group.btn": "Pregunta por un grupo en WhatsApp", "group.msg": "¡Hola Arturo! Quiero clases en grupo con un amigo (Trae a un amigo).",
@@ -201,12 +201,12 @@ const T = {
     "spanish.l1": "", "spanish.l2": "", "spanish.l3": "",
     "spanish.btn": "Напиши мені про іспанську", "spanish.note": "Запитай про рівні, ціни чи розклад. ¡Te espero!", "spanish.msg": "",
     "prices.title": "Ціни",
-    "prices.sub": "Перший урок — безкоштовний пробний. Що більше уроків, то дешевший кожен.",
-    "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
+    "prices.sub": "Перший урок — безкоштовний пробний. Пакети місячні: що більше уроків на місяць, то дешевший кожен.",
+    "prices.one": "1 урок", "prices.n": "{n} уроків", "prices.nMonth": "{n} уроків на місяць", "prices.nMonth2": "{n} уроки на місяць", "prices.monthly": "Місячний пакет", "prices.once": "Разова оплата", "prices.n2": "{n} уроки", "prices.popular": "Найпопулярніше", "prices.best": "Найвигідніше",
     "prices.per": "за урок", "prices.total": "{total} разом", "prices.each": "{price} за урок", "prices.save": "Економія {amount}", "prices.free1": "1 урок у подарунок", "prices.freeN": "{n} уроки у подарунок", "prices.full": "Без пакета",
     "prices.buy": "Оплатити через PayPal", "prices.pick": "Обрати час", "prices.yape": "", "prices.or": "",
     "prices.note": "",
-    "prices.item": "Пакет із {n} уроків з Артуро", "prices.waMsg": "",
+    "prices.item": "Місячний пакет із {n} уроків з Артуро", "prices.waMsg": "",
     "group.title": "Приводь друга", "group.lead": "Навчайтеся разом у маленькій групі з 2–4 людей і платіть менше!",
     "group.badge": "Приблизно на 25% дешевше за індивідуальні уроки", "group.plan": "{n} уроки на тиждень", "group.month": "/місяць з людини", "group.each": "{price} за урок",
     "group.fast": "Швидший прогрес", "group.btn": "Запитати про групу в Telegram", "group.msg": "",
@@ -472,13 +472,14 @@ function renderPrices(t, lang) {
     const card = el("article", "card price" + (p.tag === "popular" ? " featured" : "") + (p.tag === "best" ? " best" : ""));
     if (p.tag) card.append(el("span", "tag", t[p.tag === "best" ? "prices.best" : "prices.popular"]));
     // Ukrainian: 2–4 take "уроки", 5+ take "уроків"
-    const few = t["prices.n2"] && [2, 3, 4].includes(p.n % 10) && !(p.n % 100 >= 12 && p.n % 100 <= 14);
-    card.append(el("h3", null, p.n === 1 ? t["prices.one"] : fill(t[p.month ? "prices.nMonth" : few ? "prices.n2" : "prices.n"], { n: p.n })));
+    const few = t["prices.nMonth2"] && [2, 3, 4].includes(p.n % 10) && !(p.n % 100 >= 12 && p.n % 100 <= 14);
+    card.append(el("h3", null, p.n === 1 ? t["prices.one"] : fill(t[few ? "prices.nMonth2" : "prices.nMonth"], { n: p.n })));
     // Total price big, the full price (single-lesson rate) crossed out next to it, per-lesson price below
     const save = base * p.n - p[cur];
     const amt = el("p", "amount");
     amt.append(document.createTextNode(money(p[cur], cur)));
     if (save > 0) amt.append(el("del", "amount-was", money(base * p.n, cur)));
+    amt.append(el("span", "amount-per", t[p.n === 1 ? "prices.once" : "prices.monthly"]));
     card.append(amt);
     card.append(el("p", "price-total", p.n === 1 ? t["prices.full"] : fill(t["prices.each"], { price: money(p[cur] / p.n, cur) })));
     // A saving worth whole lessons reads better as "free lessons"

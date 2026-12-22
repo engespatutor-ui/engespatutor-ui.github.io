@@ -1043,3 +1043,9 @@ html:not([data-theme="dark"]) .schedule .cal-box { border-color: #D5E3F5; }
 /* Spanish page: Yape note exactly halfway between the price cards and the Bring a friend box */
 #prices .note:not([hidden]) { margin-top: 28px; }
 #prices .note:not([hidden]) + .group-offer { margin-top: 28px; }
+
+/* "Monthly package" label under each price */
+.prices .amount-per { margin-top: 8px; font-weight: 700; color: var(--blue); }
+.price-total { margin-top: 8px; }
+html[data-theme="dark"] .prices .amount-per { color: #8DB8F5; }
+@media (max-width: 600px) { .prices .amount-per { margin-top: 4px; } .price-total { margin-top: 0; } }
